@@ -9,28 +9,28 @@
 <body>
 
 <div class="entete">
-  <img class="gauche" src="images/anges.jpg" alt="Les deux anges de Raphaël" width="170">
+  <img class="gauche" src="anges.jpg" alt="Les deux anges de Raphaël" width="170">
   <div class="centre">
     <h1>Yannis Haegeman</h1>
     <p>Étudiant en licence 2 de mathématiques<br>
     Université Sorbonne Paris Nord (USPN)</p>
-    <img class="jour" id="photo-du-jour" src="images/portrait-1.jpg" alt="Yannis Haegeman, photo du jour">
+    <img class="jour" id="photo-du-jour" src="portrait-1.jpg" alt="Yannis Haegeman, photo du jour">
   </div>
-  <img class="droite" src="images/kandinsky.jpg" alt="Kandinsky, carrés et cercles concentriques" width="170">
+  <img class="droite" src="kandinsky.jpg" alt="Kandinsky, carrés et cercles concentriques" width="170">
 </div>
 
 <div class="ligne">
-  <img src="images/chagall.jpg" alt="Chagall, L'Anniversaire" width="140">
+  <img src="chagall.jpg" alt="Chagall, L'Anniversaire" width="140">
   <a href="mathematiques-recreatives.html">Mathématiques récréatives</a>
 </div>
 
 <div class="ligne">
-  <img class="decale" src="images/arbre.jpg" alt="Un arbre aux ciels de toutes les couleurs" width="120">
+  <img class="decale" src="arbre.jpg" alt="Un arbre aux ciels de toutes les couleurs" width="120">
   <a href="galerie.html">Galerie photo</a>
 </div>
 
 <div class="ligne">
-  <img src="images/soldat.jpg" alt="Un soldat la tête posée sur les genoux d'une femme en blanc" width="170">
+  <img src="soldat.jpg" alt="Un soldat la tête posée sur les genoux d'une femme en blanc" width="170">
   <div>
     <a href="https://oeis.org/">OEIS</a>, l'encyclopédie des suites d'entiers<br>
     <a href="https://images.math.cnrs.fr/">Images des mathématiques</a>
@@ -39,16 +39,16 @@
 
 <script>
   // Photo du jour : on numérote les jours et on prend le reste modulo le nombre de photos.
-  // Pour ajouter une photo, déposez-la dans le dossier images et ajoutez une ligne ici.
+  // Pour ajouter une photo, déposez-la à côté de cette page et ajoutez une ligne ici.
   const photos = [
-    "images/portrait-1.jpg",
-    "images/portrait-2.jpg",
-    "images/portrait-3.jpg",
-    "images/portrait-4.jpg",
-    "images/portrait-5.jpg",
-    "images/portrait-6.jpg",
-    "images/portrait-7.jpg",
-    "images/portrait-8.jpg"
+    "portrait-1.jpg",
+    "portrait-2.jpg",
+    "portrait-3.jpg",
+    "portrait-4.jpg",
+    "portrait-5.jpg",
+    "portrait-6.jpg",
+    "portrait-7.jpg",
+    "portrait-8.jpg"
   ];
   const d = new Date();
   const jour = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
