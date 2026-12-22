@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Théorie des nombres - Yannis Haegeman</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Identités : une grille, pour aligner les signes = */
+  .identites { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.4em; row-gap: 0.9em; align-items: baseline; font-size: 1.15em; margin: 1.5em 0 4em; }
+  /* Times : ses chiffres sont tous à la même hauteur, donc bien centrés dans les cercles */
+  .identites, .pascal { font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif; }
+  .identites sup { font-size: 0.7em; line-height: 0; }
+  .identites svg { width: 100%; max-width: 346px; height: auto; overflow: visible; }
+  .identites text { font-family: inherit; font-size: 20.7px; fill: #111; }
+  .identites .var { font-style: italic; }
+  .identites .exp { font-style: normal; font-size: 14.5px; }
+  .identites .milieu { text-anchor: middle; }
+  .rouge { fill: none; stroke: #d00000; stroke-width: 1.6; }
+
+  /* Triangle de Pascal */
+  .pascal { text-align: center; margin: 1.5em 0; font-size: 1.1em; line-height: 2.1; }
+  .pascal div { display: flex; justify-content: center; }
+  .pascal span { width: min(3em, 11%); }
+
+  @media (max-width: 500px) {
+    .identites .dessin { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<p><a href="index.html">← Accueil</a></p>
+
+<h1>Théorie des nombres</h1>
+
+<h2>Identités remarquables</h2>
+
+<div class="identites">
+  <div>(<i>a</i> + <i>b</i>)<sup>2</sup> =</div>
+  <div><i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup></div>
+
+  <div>(<i>a</i> + <i>b</i>)<sup>3</sup> =</div>
+  <div><i>a</i><sup>3</sup> + 3<i>a</i><sup>2</sup><i>b</i> + 3<i>ab</i><sup>2</sup> + <i>b</i><sup>3</sup></div>
+
+  <div>(<i>a</i> + <i>b</i>)<sup>4</sup> =</div>
+  <div class="dessin">
+    <!-- Le bas du dessin est la ligne d'écriture ; les flèches dépassent en dessous. -->
+    <svg viewBox="0 0 346 26" role="img" aria-label="a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴, les coefficients 4, 6, 4 entourés en rouge, avec deux flèches qui partent du 6 vers chacun des 4">
+      <text class="var" x="0" y="26">a<tspan class="exp" dy="-8">4</tspan></text>
+      <text class="milieu" x="33.5" y="26">+</text>
+      <text class="milieu" x="63" y="26">4</text>
+      <text class="var" x="78" y="26">a<tspan class="exp" dy="-8">3</tspan><tspan dy="8">b</tspan></text>
+      <text class="milieu" x="124" y="26">+</text>
+      <text class="milieu" x="155" y="26">6</text>
+      <text class="var" x="170" y="26">a<tspan class="exp" dy="-8">2</tspan><tspan dy="8">b</tspan><tspan class="exp" dy="-8">2</tspan></text>
+      <text class="milieu" x="221" y="26">+</text>
+      <text class="milieu" x="247" y="26">4</text>
+      <text class="var" x="262" y="26">ab<tspan class="exp" dy="-8">3</tspan></text>
+      <text class="milieu" x="307" y="26">+</text>
+      <text class="var" x="322" y="26">b<tspan class="exp" dy="-8">4</tspan></text>
+      <g class="rouge">
+        <circle cx="63" cy="19" r="12.5"/>
+        <circle cx="155" cy="19" r="12.5"/>
+        <circle cx="247" cy="19" r="12.5"/>
+        <path d="M155 32 C145 60 80 62 65 36"/>
+        <path d="M155 32 C165 60 230 62 245 36"/>
+        <path d="M63.5 44.5 L64.5 35 L73 39.5"/>
+        <path d="M246.5 44.5 L245.5 35 L237 39.5"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<h2>Triangle de Pascal</h2>
+
+<div class="pascal">
+  <div><span>1</span></div>
+  <div><span>1</span><span>1</span></div>
+  <div><span>1</span><span>2</span><span>1</span></div>
+  <div><span>1</span><span>3</span><span>3</span><span>1</span></div>
+  <div><span>1</span><span>4</span><span>6</span><span>4</span><span>1</span></div>
+  <div><span>1</span><span>5</span><span>10</span><span>10</span><span>5</span><span>1</span></div>
+  <div><span>1</span><span>6</span><span>15</span><span>20</span><span>15</span><span>6</span><span>1</span></div>
+  <div><span>1</span><span>7</span><span>21</span><span>35</span><span>35</span><span>21</span><span>7</span><span>1</span></div>
+  <div><span>1</span><span>8</span><span>28</span><span>56</span><span>70</span><span>56</span><span>28</span><span>8</span><span>1</span></div>
+</div>
+
+<!-- Pour ajouter une partie : copiez un titre <h2> et son contenu ici. -->
+
+<footer>Dernière mise à jour : 22 décembre 2026</footer>
+
+</body>
+</html>
