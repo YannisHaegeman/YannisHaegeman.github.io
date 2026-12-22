@@ -3,47 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Prénom Nom]</title>
-<style>
-  body {
-    max-width: 42em;
-    margin: 2.5em auto;
-    padding: 0 1.2em;
-    font-family: "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    line-height: 1.5;
-    color: #111;
-    background: #fff;
-  }
-  h1 { font-size: 1.7em; margin-bottom: 0.2em; }
-  h2 { font-size: 1.2em; margin-top: 2em; }
-  a { color: #0000cc; }
-  a:visited { color: #551a8b; }
-  li { margin-bottom: 0.4em; }
-  footer { margin-top: 3em; border-top: 1px solid #999; padding-top: 0.6em; font-size: 0.85em; }
-</style>
+<title>Yannis Haegeman</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h1>[Prénom Nom]</h1>
-<p>[Ce que vous faites, où]<br>
-Courriel : [prenom.nom] (arobase) [exemple.fr]</p>
+<div class="entete">
+  <img class="gauche" src="images/anges.jpg" alt="Les deux anges de Raphaël" width="170">
+  <div class="centre">
+    <h1>Yannis Haegeman</h1>
+    <p>Étudiant en licence 2 de mathématiques<br>
+    Université Sorbonne Paris Nord (USPN)</p>
+    <img class="jour" id="photo-du-jour" src="images/portrait-1.jpg" alt="Yannis Haegeman, photo du jour">
+  </div>
+  <img class="droite" src="images/kandinsky.jpg" alt="Kandinsky, carrés et cercles concentriques" width="170">
+</div>
 
-<p>Bienvenue sur ma page. Je m'intéresse à [vos sujets].</p>
+<div class="ligne">
+  <img src="images/chagall.jpg" alt="Chagall, L'Anniversaire" width="140">
+  <a href="mathematiques-recreatives.html">Mathématiques récréatives</a>
+</div>
 
-<h2>Notes</h2>
-<ul>
-  <li><a href="mathematiques-recreatives.html">Mathématiques récréatives</a></li>
-  <!-- Pour ajouter un PDF : déposez-le dans le dépôt, puis copiez la ligne suivante hors du commentaire.
-  <li><a href="mon-fichier.pdf">Titre de la note</a> (mois année)</li>
-  -->
-</ul>
+<div class="ligne">
+  <img class="decale" src="images/arbre.jpg" alt="Un arbre aux ciels de toutes les couleurs" width="120">
+  <a href="galerie.html">Galerie photo</a>
+</div>
 
-<h2>Liens</h2>
-<ul>
-  <li><a href="https://oeis.org/">OEIS</a>, l'encyclopédie en ligne des suites de nombres entiers</li>
-  <li><a href="https://images.math.cnrs.fr/">Images des mathématiques</a></li>
-</ul>
+<div class="ligne">
+  <img src="images/soldat.jpg" alt="Un soldat la tête posée sur les genoux d'une femme en blanc" width="170">
+  <div>
+    <a href="https://oeis.org/">OEIS</a>, l'encyclopédie des suites d'entiers<br>
+    <a href="https://images.math.cnrs.fr/">Images des mathématiques</a>
+  </div>
+</div>
+
+<script>
+  // Photo du jour : on numérote les jours et on prend le reste modulo le nombre de photos.
+  // Pour ajouter une photo, déposez-la dans le dossier images et ajoutez une ligne ici.
+  const photos = [
+    "images/portrait-1.jpg",
+    "images/portrait-2.jpg",
+    "images/portrait-3.jpg",
+    "images/portrait-4.jpg",
+    "images/portrait-5.jpg",
+    "images/portrait-6.jpg",
+    "images/portrait-7.jpg",
+    "images/portrait-8.jpg"
+  ];
+  const d = new Date();
+  const jour = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  document.getElementById("photo-du-jour").src = photos[jour % photos.length];
+</script>
 
 <footer>Dernière mise à jour : 22 décembre 2026</footer>
 
