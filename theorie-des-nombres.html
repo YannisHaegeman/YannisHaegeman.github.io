@@ -29,6 +29,8 @@
   math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
   .formule math { margin-right: 0.15em; padding: 0.25em 0; }
 
+  .encadre { display: inline-block; border: 1.5px solid #111; padding: 0 0.4em; }
+
   /* Cases des permutations */
   .cases { display: flex; flex-wrap: wrap; align-items: center; margin: 1.2em 0 1.2em 1.7em; font-size: 1.15em; }
   .cases span { width: 2em; line-height: 2em; text-align: center; border: 1.5px solid #111; margin-right: -1.5px; }
@@ -153,6 +155,21 @@ En s'intéressant seulement aux termes en <i>x</i><sup>2</sup>, on obtient</p>
 <p class="formule">(2<i>x</i>)(3<i>x</i>)(−6) + (3<i>x</i>)(5<i>x</i>)(−1) + (2<i>x</i>)(5<i>x</i>)(4) = −36<i>x</i><sup>2</sup> − 15<i>x</i><sup>2</sup> + 40<i>x</i><sup>2</sup> = −11<i>x</i><sup>2</sup></p>
 <p>Le coefficient de <i>x</i><sup>2</sup> est donc −11.</p>
 
+<p><strong>Application.</strong> Trouver, pour <i>x</i> &gt; 0, le terme indépendant de <i>x</i> dans le développement de</p>
+<p class="formule"><math displaystyle="true"><msup><mrow><mrow><mo>[</mo><msqrt><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac></msqrt><mo>+</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>]</mo></mrow></mrow><mrow><mn>10</mn></mrow></msup></math></p>
+
+<p><strong>Solution.</strong> On pose <math displaystyle="true"><mi>a</mi><mo>=</mo><msqrt><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac></msqrt></math> et <math displaystyle="true"><mi>b</mi><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math>.</p>
+<p>1. Terme général (la notation binomiale est définie <a href="#notation-binomiale">plus bas</a>) :</p>
+<p class="formule"><math displaystyle="true"><msub><mrow><mi>T</mi></mrow><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mn>10</mn></mrow><mrow><mi>r</mi></mrow></mfrac><mo>)</mo></mrow><mspace width="0.2em"/><msup><mrow><mi>a</mi></mrow><mrow><mn>10</mn><mo>−</mo><mi>r</mi></mrow></msup><msup><mrow><mi>b</mi></mrow><mrow><mi>r</mi></mrow></msup></math> <math displaystyle="true"><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mn>10</mn></mrow><mrow><mi>r</mi></mrow></mfrac><mo>)</mo></mrow><mspace width="0.2em"/><msup><mrow><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mfrac><mrow><mn>10</mn><mo>−</mo><mi>r</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup><msup><mrow><mrow><mo>(</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mi>r</mi></mrow></msup></math></p>
+<p>2. Puissance de <i>x</i> :</p>
+<p class="formule"><math displaystyle="true"><msup><mrow><mi>x</mi></mrow><mrow><mfrac><mrow><mn>10</mn><mo>−</mo><mi>r</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mn>2</mn><mi>r</mi></mrow></msup><mo>=</mo><msup><mrow><mi>x</mi></mrow><mrow><mfrac><mrow><mn>10</mn><mo>−</mo><mn>5</mn><mi>r</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></math></p>
+<p>3. On veut <i>x</i><sup>0</sup> :</p>
+<p class="formule"><math displaystyle="true"><mfrac><mrow><mn>10</mn><mo>−</mo><mn>5</mn><mi>r</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>0</mn></math> &nbsp;donc&nbsp; <span class="encadre"><math displaystyle="true"><mi>r</mi><mo>=</mo><mn>2</mn></math></span></p>
+<p>4. On remplace <i>r</i> par 2 :</p>
+<p class="formule"><math displaystyle="true"><msub><mrow><mi>T</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mn>10</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mspace width="0.2em"/><msup><mrow><mrow><mo>(</mo><mfrac><mrow><mi>x</mi></mrow><mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>4</mn></mrow></msup><msup><mrow><mrow><mo>(</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup><mspace width="0.2em"/><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>4</mn></mrow></msup></mrow></mfrac></math></p>
+<p>Les <i>x</i><sup>4</sup> se simplifient :</p>
+<p class="formule"><math displaystyle="true"><msub><mrow><mi>T</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>=</mo><mn>45</mn><mo>×</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>81</mn></mrow></mfrac><mo>×</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math> <math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>135</mn></mrow><mrow><mn>324</mn></mrow></mfrac><mo>=</mo></math> <span class="encadre"><math displaystyle="true"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>12</mn></mrow></mfrac></math></span></p>
+
 <h2>Permutations, notation factorielle</h2>
 
 <p>Combien y a-t-il de façons de faire la queue avec 8 personnes distinctes ?</p>
@@ -171,7 +188,7 @@ En s'intéressant seulement aux termes en <i>x</i><sup>2</sup>, on obtient</p>
 <p>Comme 1 &lt; <i>k</i> &lt; (<i>n</i> + 1)! + <i>k</i>, l'entier (<i>n</i> + 1)! + <i>k</i> a un diviseur autre que 1 et lui-même : il n'est pas premier.
 Aucun de ces <i>n</i> entiers n'est donc premier, et <i>n</i> peut être choisi aussi grand que l'on veut.</p>
 
-<h2>La notation <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math></h2>
+<h2 id="notation-binomiale">La notation <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math></h2>
 
 <p>La notation <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math> désigne le nombre de parties à <i>k</i> éléments d'un ensemble à <i>n</i> éléments distincts.
 On remarque que <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>)</mo></mrow></math>.</p>
