@@ -9,7 +9,7 @@
   /* Identités : une grille, pour aligner les signes = */
   .identites { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.4em; row-gap: 0.9em; align-items: baseline; font-size: 1.15em; margin: 1.5em 0 4em; }
   /* Times : ses chiffres sont tous à la même hauteur, donc bien centrés dans les cercles */
-  .identites, .pascal { font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif; }
+  .identites, .pascal, .formule { font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif; }
   .identites sup { font-size: 0.7em; line-height: 0; }
   .identites svg { width: 100%; max-width: 346px; height: auto; overflow: visible; }
   .identites text { font-family: inherit; font-size: 20.7px; fill: #111; }
@@ -18,13 +18,21 @@
   .identites .milieu { text-anchor: middle; }
   .rouge { fill: none; stroke: #d00000; stroke-width: 1.6; }
 
+  /* Formules sur une ligne */
+  .formule { font-size: 1.15em; margin: 0.8em 0 0.8em 1.5em; line-height: 1.8; }
+  .formule sup, .formule sub { font-size: 0.7em; line-height: 0; }
+  .termes { display: inline-block; margin-left: 3em; }
+
   /* Triangle de Pascal */
   .pascal { text-align: center; margin: 1.5em 0; font-size: 1.1em; line-height: 2.1; }
   .pascal div { display: flex; justify-content: center; }
+  .pascal b { display: inline-block; width: 1.7em; line-height: 1.7; border: 1.6px solid #111; border-radius: 50%; font-weight: normal; }
   .pascal span { width: min(3em, 11%); }
 
   @media (max-width: 500px) {
     .identites .dessin { grid-column: 1 / -1; }
+    .formule { margin-left: 0; }
+    .termes { margin-left: 1em; }
   }
 </style>
 </head>
@@ -77,18 +85,42 @@
 <div class="pascal">
   <div><span>1</span></div>
   <div><span>1</span><span>1</span></div>
-  <div><span>1</span><span>2</span><span>1</span></div>
-  <div><span>1</span><span>3</span><span>3</span><span>1</span></div>
-  <div><span>1</span><span>4</span><span>6</span><span>4</span><span>1</span></div>
-  <div><span>1</span><span>5</span><span>10</span><span>10</span><span>5</span><span>1</span></div>
-  <div><span>1</span><span>6</span><span>15</span><span>20</span><span>15</span><span>6</span><span>1</span></div>
-  <div><span>1</span><span>7</span><span>21</span><span>35</span><span>35</span><span>21</span><span>7</span><span>1</span></div>
-  <div><span>1</span><span>8</span><span>28</span><span>56</span><span>70</span><span>56</span><span>28</span><span>8</span><span>1</span></div>
+  <div><span>1</span><span>2</span><span><b>1</b></span></div>
+  <div><span>1</span><span>3</span><span><b>3</b></span><span>1</span></div>
+  <div><span>1</span><span>4</span><span><b>6</b></span><span>4</span><span>1</span></div>
+  <div><span>1</span><span>5</span><span><b>10</b></span><span>10</span><span>5</span><span>1</span></div>
+  <div><span>1</span><span>6</span><span><b>15</b></span><span>20</span><span>15</span><span>6</span><span>1</span></div>
+  <div><span>1</span><span>7</span><span><b>21</b></span><span>35</span><span>35</span><span>21</span><span>7</span><span>1</span></div>
+  <div><span>1</span><span>8</span><span><b>28</b></span><span>56</span><span>70</span><span>56</span><span>28</span><span>8</span><span>1</span></div>
 </div>
+
+<p>Les nombres encerclés sont les nombres triangulaires <i>T</i><sub><i>n</i></sub> = <i>n</i>(<i>n</i> + 1) / 2.</p>
+
+<h2>Somme des coefficients binomiaux</h2>
+
+<p class="formule">(1 + <i>x</i>)<sup><i>n</i></sup> = <i>c</i><sub>0</sub> + <i>c</i><sub>1</sub> <i>x</i> + <i>c</i><sub>2</sub> <i>x</i><sup>2</sup> + <i>c</i><sub>3</sub> <i>x</i><sup>3</sup> + … + <i>c</i><sub><i>n</i></sub> <i>x</i><sup><i>n</i></sup></p>
+
+<p><strong>Si <i>x</i> = 1 :</strong></p>
+<p class="formule">(1 + 1)<sup><i>n</i></sup> = 2<sup><i>n</i></sup> = <i>c</i><sub>0</sub> + <i>c</i><sub>1</sub> + … + <i>c</i><sub><i>n</i></sub></p>
+<p>La somme des coefficients binomiaux est toujours une puissance de 2.</p>
+
+<p><strong>Si <i>x</i> = −1</strong> (avec <i>n</i> ≥ 1) <strong>:</strong></p>
+<p class="formule">(1 − 1)<sup><i>n</i></sup> = 0 = <i>c</i><sub>0</sub> − <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> − <i>c</i><sub>3</sub> + … + (−1)<sup><i>n</i></sup> <i>c</i><sub><i>n</i></sub></p>
+<p>donc</p>
+<p class="formule"><i>c</i><sub>0</sub> + <i>c</i><sub>2</sub> + <i>c</i><sub>4</sub> + … = <i>c</i><sub>1</sub> + <i>c</i><sub>3</sub> + <i>c</i><sub>5</sub> + …</p>
+<p>La somme des coefficients d'indice pair est égale à la somme des coefficients d'indice impair.</p>
+
+<p>Si l'on pose <i>K</i> la somme des coefficients binomiaux d'indice pair, alors <i>K</i> est égal à la somme des coefficients d'indice impair, et vaut donc la moitié de leur somme totale, soit</p>
+<p class="formule"><i>K</i> = 2<sup><i>n</i>−1</sup></p>
+
+<h2>Développements</h2>
+
+<p class="formule">(<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>a</i>(<i>c</i> + <i>d</i>) + <i>b</i>(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + <i>bc</i> + <i>bd</i> <span class="termes">4 termes</span></p>
+<p class="formule">(<i>a</i><sub>0</sub> + <i>a</i><sub>1</sub> + <i>a</i><sub>2</sub> + … + <i>a</i><sub><i>n</i></sub>)(<i>b</i><sub>0</sub> + <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub> + … + <i>b</i><sub><i>m</i></sub>) <span class="termes">a (<i>n</i> + 1)(<i>m</i> + 1) termes</span></p>
 
 <!-- Pour ajouter une partie : copiez un titre <h2> et son contenu ici. -->
 
-<footer>Dernière mise à jour : 22 décembre 2026</footer>
+<footer>Dernière mise à jour : 23 décembre 2026</footer>
 
 </body>
 </html>
