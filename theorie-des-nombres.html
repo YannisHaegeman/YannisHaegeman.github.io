@@ -9,7 +9,7 @@
   /* Identités : une grille, pour aligner les signes = */
   .identites { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.4em; row-gap: 0.9em; align-items: baseline; font-size: 1.15em; margin: 1.5em 0 4em; }
   /* Times : ses chiffres sont tous à la même hauteur, donc bien centrés dans les cercles */
-  .identites, .pascal, .formule { font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif; }
+  .identites, .pascal, .formule, .cases { font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif; }
   .identites sup { font-size: 0.7em; line-height: 0; }
   .identites svg { width: 100%; max-width: 346px; height: auto; overflow: visible; }
   .identites text { font-family: inherit; font-size: 20.7px; fill: #111; }
@@ -18,10 +18,21 @@
   .identites .milieu { text-anchor: middle; }
   .rouge { fill: none; stroke: #d00000; stroke-width: 1.6; }
 
+  sup, sub { font-size: 0.75em; line-height: 0; }
+
   /* Formules sur une ligne */
   .formule { font-size: 1.15em; margin: 0.8em 0 0.8em 1.5em; line-height: 1.8; }
   .formule sup, .formule sub { font-size: 0.7em; line-height: 0; }
   .termes { display: inline-block; margin-left: 3em; }
+
+  /* Fractions, sommes et coefficients binomiaux (MathML) */
+  math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
+  .formule math { margin-right: 0.15em; padding: 0.25em 0; }
+
+  /* Cases des permutations */
+  .cases { display: flex; flex-wrap: wrap; align-items: center; margin: 1.2em 0 1.2em 1.7em; font-size: 1.15em; }
+  .cases span { width: 2em; line-height: 2em; text-align: center; border: 1.5px solid #111; margin-right: -1.5px; }
+  .cases div { margin-left: 1.5em; }
 
   /* Triangle de Pascal */
   .pascal { text-align: center; margin: 1.5em 0; font-size: 1.1em; line-height: 2.1; }
@@ -33,6 +44,9 @@
     .identites .dessin { grid-column: 1 / -1; }
     .formule { margin-left: 0; }
     .termes { margin-left: 1em; }
+    .cases { margin-left: 0; row-gap: 0.6em; }
+    .cases span { width: 1.65em; }
+    .cases div { margin-left: 0; width: 100%; }
   }
 </style>
 </head>
@@ -85,13 +99,13 @@
 <div class="pascal">
   <div><span>1</span></div>
   <div><span>1</span><span>1</span></div>
-  <div><span>1</span><span>2</span><span><b>1</b></span></div>
-  <div><span>1</span><span>3</span><span><b>3</b></span><span>1</span></div>
+  <div><span><b>1</b></span><span>2</span><span>1</span></div>
+  <div><span>1</span><span><b>3</b></span><span>3</span><span>1</span></div>
   <div><span>1</span><span>4</span><span><b>6</b></span><span>4</span><span>1</span></div>
-  <div><span>1</span><span>5</span><span><b>10</b></span><span>10</span><span>5</span><span>1</span></div>
-  <div><span>1</span><span>6</span><span><b>15</b></span><span>20</span><span>15</span><span>6</span><span>1</span></div>
-  <div><span>1</span><span>7</span><span><b>21</b></span><span>35</span><span>35</span><span>21</span><span>7</span><span>1</span></div>
-  <div><span>1</span><span>8</span><span><b>28</b></span><span>56</span><span>70</span><span>56</span><span>28</span><span>8</span><span>1</span></div>
+  <div><span>1</span><span>5</span><span>10</span><span><b>10</b></span><span>5</span><span>1</span></div>
+  <div><span>1</span><span>6</span><span>15</span><span>20</span><span><b>15</b></span><span>6</span><span>1</span></div>
+  <div><span>1</span><span>7</span><span>21</span><span>35</span><span>35</span><span><b>21</b></span><span>7</span><span>1</span></div>
+  <div><span>1</span><span>8</span><span>28</span><span>56</span><span>70</span><span>56</span><span><b>28</b></span><span>8</span><span>1</span></div>
 </div>
 
 <p>Les nombres encerclés sont les nombres triangulaires <i>T</i><sub><i>n</i></sub> = <i>n</i>(<i>n</i> + 1) / 2.</p>
@@ -116,7 +130,49 @@
 <h2>Développements</h2>
 
 <p class="formule">(<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>a</i>(<i>c</i> + <i>d</i>) + <i>b</i>(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + <i>bc</i> + <i>bd</i> <span class="termes">4 termes</span></p>
-<p class="formule">(<i>a</i><sub>0</sub> + <i>a</i><sub>1</sub> + <i>a</i><sub>2</sub> + … + <i>a</i><sub><i>n</i></sub>)(<i>b</i><sub>0</sub> + <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub> + … + <i>b</i><sub><i>m</i></sub>) <span class="termes">a (<i>n</i> + 1)(<i>m</i> + 1) termes</span></p>
+<p class="formule">(<i>a</i><sub>0</sub> + <i>a</i><sub>1</sub> + <i>a</i><sub>2</sub> + … + <i>a</i><sub><i>n</i></sub>)(<i>b</i><sub>0</sub> + <i>b</i><sub>1</sub> + <i>b</i><sub>2</sub> + … + <i>b</i><sub><i>m</i></sub>) <span class="termes">(<i>n</i> + 1)(<i>m</i> + 1) termes</span></p>
+
+<p><strong>Application.</strong> Trouver le coefficient de <i>x</i><sup>2</sup> dans le développement de
+(2<i>x</i> − 1)(3<i>x</i> + 4)(5<i>x</i> − 6).</p>
+
+<p><strong>Solution.</strong> L'idée est d'utiliser (<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + …
+En s'intéressant seulement aux termes en <i>x</i><sup>2</sup>, on obtient</p>
+<p class="formule">(2<i>x</i>)(3<i>x</i>)(−6) + (3<i>x</i>)(5<i>x</i>)(−1) + (2<i>x</i>)(5<i>x</i>)(4) = −36<i>x</i><sup>2</sup> − 15<i>x</i><sup>2</sup> + 40<i>x</i><sup>2</sup> = −11<i>x</i><sup>2</sup></p>
+<p>Le coefficient de <i>x</i><sup>2</sup> est donc −11.</p>
+
+<h2>Permutations, notation factorielle</h2>
+
+<p>Combien y a-t-il de façons de faire la queue avec 8 personnes distinctes ?</p>
+
+<div class="cases">
+  <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+  <div>8! = 40&nbsp;320 façons</div>
+</div>
+
+<h2>La notation <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math></h2>
+
+<p>La notation <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>)</mo></mrow></math> désigne le nombre de parties à <i>k</i> éléments d'un ensemble à <i>n</i> éléments distincts.
+On remarque que <math><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mn>1</mn></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>)</mo></mrow></math>.</p>
+
+<p>On a :</p>
+<p class="formule"><math displaystyle="true"><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi></mrow><mrow><mi>r</mi></mrow></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mo>!</mo><mi>r</mi><mo>!</mo></mrow></mfrac></math> <math displaystyle="true"><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>…</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><mi>r</mi><mo>!</mo></mrow></mfrac></math></p>
+
+<p>Avec des factorielles qui se suivent, on doit pouvoir trouver la valeur aisément.</p>
+
+<p><strong>Exercice.</strong> Trouver la valeur de <i>k</i> − 2 telle que</p>
+<p class="formule">42! + 43! + 44! = <i>k</i><sup>2</sup>(<i>k</i> − 2)!</p>
+
+<p><strong>Application.</strong> Trouver les valeurs réelles de <i>x</i> telles que</p>
+<p class="formule"><math displaystyle="true"><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>4</mn></munderover><mspace width="0.2em"/><mfrac><mrow><msup><mrow><mn>5</mn></mrow><mrow><mn>4</mn><mo>−</mo><mi>k</mi></mrow></msup></mrow><mrow><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mo>!</mo></mrow></mfrac><mspace width="0.2em"/><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msup></mrow><mrow><mi>k</mi><mo>!</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></p>
+
+<p><strong>Solution.</strong> On réécrit la somme :</p>
+<p class="formule"><math displaystyle="true"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn><mo>!</mo></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>4</mn></munderover><mspace width="0.2em"/><mfrac><mrow><mn>4</mn><mo>!</mo></mrow><mrow><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mo>!</mo><mi>k</mi><mo>!</mo></mrow></mfrac><mspace width="0.2em"/><msup><mrow><mn>5</mn></mrow><mrow><mn>4</mn><mo>−</mo><mi>k</mi></mrow></msup><msup><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msup></math> <math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>24</mn></mrow></mfrac><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>4</mn></mrow></msup><mo>=</mo><mfrac><mrow><mn>8</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></p>
+<p>donc</p>
+<p class="formule"><math displaystyle="true"><msup><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>4</mn></mrow></msup><mo>=</mo><mn>64</mn></math></p>
+<p>On reconnaît un carré parfait, 64 = 8<sup>2</sup>, donc</p>
+<p class="formule"><math displaystyle="true"><msup><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>8</mn></math></p>
+<p>et comme <math><msqrt><mn>8</mn></msqrt><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></math>, on trouve</p>
+<p class="formule"><math displaystyle="true"><mi>x</mi><mo>=</mo><mo form="prefix">−</mo><mn>5</mn><mo>±</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></math></p>
 
 <!-- Pour ajouter une partie : copiez un titre <h2> et son contenu ici. -->
 
