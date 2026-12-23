@@ -127,6 +127,19 @@
 <p>Si l'on pose <i>K</i> la somme des coefficients binomiaux d'indice pair, alors <i>K</i> est égal à la somme des coefficients d'indice impair, et vaut donc la moitié de leur somme totale, soit</p>
 <p class="formule"><i>K</i> = 2<sup><i>n</i>−1</sup></p>
 
+<p>La même idée fonctionne avec les coefficients de n'importe quel polynôme, pas seulement avec les coefficients binomiaux.</p>
+
+<p><strong>Application.</strong> Trouver la somme des coefficients des puissances paires de <i>x</i> dans le développement de (2<i>x</i><sup>2</sup> − 3<i>x</i> + 1)<sup>11</sup>.</p>
+
+<p><strong>Solution.</strong> Soit <i>P</i>(<i>x</i>) = (2<i>x</i><sup>2</sup> − 3<i>x</i> + 1)<sup>11</sup>. Le degré de <i>P</i> est 2 × 11 = 22, donc on a</p>
+<p class="formule"><i>P</i>(<i>x</i>) = <i>c</i><sub>0</sub> + <i>c</i><sub>1</sub> <i>x</i> + <i>c</i><sub>2</sub> <i>x</i><sup>2</sup> + … + <i>c</i><sub>22</sub> <i>x</i><sup>22</sup></p>
+<p>Si <i>x</i> = 1, on a <i>P</i>(1) = (2 − 3 + 1)<sup>11</sup> = 0, donc</p>
+<p class="formule"><i>c</i><sub>0</sub> + <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> + … + <i>c</i><sub>22</sub> = 0</p>
+<p>Si <i>x</i> = −1, on a <i>P</i>(−1) = (2 + 3 + 1)<sup>11</sup> = 6<sup>11</sup>, donc</p>
+<p class="formule"><i>c</i><sub>0</sub> − <i>c</i><sub>1</sub> + <i>c</i><sub>2</sub> − <i>c</i><sub>3</sub> + … + <i>c</i><sub>22</sub> = 6<sup>11</sup></p>
+<p>En additionnant ces deux égalités, les coefficients d'indice impair s'annulent et ceux d'indice pair sont comptés deux fois. La somme cherchée est donc</p>
+<p class="formule"><math displaystyle="true"><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mo form="prefix">−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><msup><mn>6</mn><mn>11</mn></msup><mn>2</mn></mfrac><mo>=</mo><mn>3</mn><mo>×</mo><msup><mn>6</mn><mn>10</mn></msup></math></p>
+
 <h2>Développements</h2>
 
 <p class="formule">(<i>a</i> + <i>b</i>)(<i>c</i> + <i>d</i>) = <i>a</i>(<i>c</i> + <i>d</i>) + <i>b</i>(<i>c</i> + <i>d</i>) = <i>ac</i> + <i>ad</i> + <i>bc</i> + <i>bd</i> <span class="termes">4 termes</span></p>
