@@ -9,6 +9,24 @@
   sup, sub { font-size: 0.75em; line-height: 0; }
   math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; font-size: 1.1em; }
   li { margin: 0.5em 0; }
+  summary { cursor: pointer; color: #0000cc; }
+  .formule { font-size: 1.1em; margin: 0.8em 0 0.8em 1.5em; }
+  .formule math { padding: 0.25em 0; }
+  .encadre { display: inline-block; border: 1.5px solid #111; padding: 0.1em 0.5em; }
+
+  /* Réduction : une colonne par puissance de x, comme un système */
+  .reduction { border-collapse: collapse; margin: 1em 0 1em 1.5em; font-size: 1.1em; }
+  .reduction td { padding: 0.25em 0 0.25em 0.35em; text-align: right; white-space: nowrap; }
+  .reduction td:nth-child(5) { padding-left: 1.5em; text-align: left; }
+  .reduction td:nth-child(6) { text-align: left; }
+  .reduction .total td { border-top: 1.5px solid #111; }
+
+  @media (max-width: 500px) {
+    .formule, .reduction { margin-left: 0; }
+    .reduction { font-size: 0.95em; }
+    .reduction td { padding-left: 0.2em; }
+    .reduction td:nth-child(5) { padding-left: 0.5em; }
+  }
 </style>
 </head>
 <body>
@@ -37,9 +55,39 @@
   <li>Montrer que <i>n</i> est un carré parfait si et seulement s'il a un nombre impair de diviseurs.</li>
 </ol>
 
+<h2>Divisibilité</h2>
+<p><strong>Exercice 4.</strong> Trouver le plus grand entier <i>n</i> tel que <i>n</i><sup>3</sup> + 100 soit divisible par <i>n</i> + 10.</p>
+<p><strong>Exercice 5.</strong> Trouver le reste de la division euclidienne de 5<sup>5555</sup> par 24.</p>
+<p><strong>Exercice 6.</strong> Trouver la somme de toutes les valeurs entières de <i>n</i> comprises entre 1 et 1998 pour lesquelles <i>n</i><sup>3</sup> − 30<i>n</i><sup>2</sup> + 100<i>n</i> est un multiple de 60. Résoudre cet exercice de deux façons différentes.</p>
+
+<h2>Calcul algébrique</h2>
+<p><strong>Exercice 7.</strong> Si <math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>, trouver la valeur de <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4.</p>
+
+<details>
+  <summary>Correction par la méthode de réduction</summary>
+
+  <p><strong>1. Rationaliser.</strong> La première étape consiste à faire disparaître la racine carrée du dénominateur.
+  Pour cela, on multiplie en haut et en bas par <math><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></math>, la quantité conjuguée de <math><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></math> :</p>
+  <p class="formule"><math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></mfrac></math> <math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt><mo stretchy="false">)</mo></mrow></mfrac></math> <math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></mrow><mrow><mn>4</mn><mo>−</mo><mn>3</mn></mrow></mfrac></math> <math displaystyle="true"><mo>=</mo><mn>2</mn><mo>−</mo><msqrt><mn>3</mn></msqrt></math></p>
+
+  <p><strong>2. Trouver une équation vérifiée par <i>x</i>.</strong> On a <math><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo></math>&nbsp;<math><mo form="prefix">−</mo><msqrt><mn>3</mn></msqrt></math>. En élevant au carré, (<i>x</i> − 2)<sup>2</sup> = 3, donc</p>
+  <p class="formule"><span class="encadre"><i>x</i><sup>2</sup> − 4<i>x</i> + 1 = 0</span></p>
+
+  <p><strong>3. Réduire.</strong> On découpe <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4 en faisant apparaître <i>x</i><sup>2</sup> − 4<i>x</i> + 1 autant que possible, et on aligne les puissances de <i>x</i> :</p>
+  <table class="reduction">
+    <tr><td><i>x</i><sup>3</sup></td><td>− 4<i>x</i><sup>2</sup></td><td>+ <i>x</i></td><td></td><td>= <i>x</i>(<i>x</i><sup>2</sup> − 4<i>x</i> + 1)</td><td>= 0</td></tr>
+    <tr><td></td><td>+ 3<i>x</i><sup>2</sup></td><td>− 12<i>x</i></td><td>+ 3</td><td>= 3(<i>x</i><sup>2</sup> − 4<i>x</i> + 1)</td><td>= 0</td></tr>
+    <tr><td></td><td></td><td></td><td>+ 1</td><td></td><td>= 1</td></tr>
+    <tr class="total"><td><i>x</i><sup>3</sup></td><td>− <i>x</i><sup>2</sup></td><td>− 11<i>x</i></td><td>+ 4</td><td></td><td>= 1</td></tr>
+  </table>
+
+  <p>Autrement dit, <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4 = (<i>x</i><sup>2</sup> − 4<i>x</i> + 1)(<i>x</i> + 3) + 1. Comme <i>x</i><sup>2</sup> − 4<i>x</i> + 1 = 0, la valeur cherchée est</p>
+  <p class="formule"><span class="encadre">1</span></p>
+</details>
+
 <!-- Pour ajouter une catégorie : copiez un titre <h2> et ses exercices ici. -->
 
-<footer>Dernière mise à jour : 23 décembre 2026</footer>
+<footer>Dernière mise à jour : 27 décembre 2026</footer>
 
 </body>
 </html>
