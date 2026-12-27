@@ -21,7 +21,19 @@
   .reduction td:nth-child(6) { text-align: left; }
   .reduction .total td { border-top: 1.5px solid #111; }
 
+  /* Systèmes et tableau des facteurs */
+  mtd { text-align: left; }
+  .suite { display: inline-block; margin-left: 1.2em; }
+  .facteurs { border-collapse: collapse; margin: 1em 0 1em 1.5em; font-size: 1.1em; }
+  .facteurs th, .facteurs td { padding: 0.25em 1em; text-align: center; }
+  .facteurs th { border-bottom: 1.5px solid #111; font-weight: normal; }
+  .facteurs td:last-child { text-align: left; }
+  .facteurs .exclu { color: #777; }
+
   @media (max-width: 500px) {
+    .facteurs { margin-left: 0; font-size: 1em; }
+    .facteurs th, .facteurs td { padding: 0.25em 0.7em; }
+    .suite { margin-left: 0; }
     .formule, .reduction { margin-left: 0; }
     .reduction { font-size: 0.95em; }
     .reduction td { padding-left: 0.2em; }
@@ -61,6 +73,35 @@
   <li>Déterminer le nombre de diviseurs positifs de <i>n</i>.</li>
   <li>Montrer que <i>n</i> est un carré parfait si et seulement s'il a un nombre impair de diviseurs.</li>
 </ol>
+
+<p><strong>Exercice 9.</strong> Soit <i>S</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + 20<i>n</i> + 12, où <i>n</i> est un entier strictement positif. Trouver la somme de toutes les valeurs de <i>n</i> pour lesquelles <i>S</i><sub><i>n</i></sub> est un carré parfait.</p>
+
+<details>
+  <summary>Correction</summary>
+
+  <p><strong>1. Faire apparaître une différence de deux carrés.</strong> On cherche les <i>n</i> tels que <i>S</i><sub><i>n</i></sub> = <i>q</i><sup>2</sup>, avec <i>q</i> entier naturel. En complétant le carré, <i>n</i><sup>2</sup> + 20<i>n</i> + 12 = (<i>n</i> + 10)<sup>2</sup> − 88, donc</p>
+  <p class="formule">(<i>n</i> + 10)<sup>2</sup> − <i>q</i><sup>2</sup> = 88</p>
+  <p>c'est-à-dire</p>
+  <p class="formule"><span class="encadre">(<i>n</i> + 10 + <i>q</i>)(<i>n</i> + 10 − <i>q</i>) = 88</span></p>
+
+  <p><strong>2. Lister les facteurs possibles.</strong> On pose</p>
+  <p class="formule"><math displaystyle="true"><mrow><mo stretchy="true" symmetric="true" form="prefix">{</mo><mtable columnalign="left"><mtr><mtd><mi>A</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>10</mn><mo>+</mo><mi>q</mi></mtd></mtr><mtr><mtd><mi>B</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>10</mn><mo>−</mo><mi>q</mi></mtd></mtr></mtable></mrow></math></p>
+  <p>Alors <i>A</i> et <i>B</i> sont des entiers positifs avec <i>A</i> ≥ <i>B</i>, <i>A</i> × <i>B</i> = 88 et <i>A</i> + <i>B</i> = 2(<i>n</i> + 10). La somme <i>A</i> + <i>B</i> doit donc être paire.</p>
+  <table class="facteurs">
+    <tr><th><i>A</i></th><th><i>B</i></th><th><i>A</i> + <i>B</i></th><th></th></tr>
+    <tr class="exclu"><td>88</td><td>1</td><td>89</td><td>impair, impossible</td></tr>
+    <tr><td>44</td><td>2</td><td>46</td><td>possible</td></tr>
+    <tr><td>22</td><td>4</td><td>26</td><td>possible</td></tr>
+    <tr class="exclu"><td>11</td><td>8</td><td>19</td><td>impair, impossible</td></tr>
+  </table>
+
+  <p><strong>3. Résoudre les deux systèmes.</strong> En additionnant les deux lignes, on élimine <i>q</i> :</p>
+  <p class="formule"><math displaystyle="true"><mrow><mo stretchy="true" symmetric="true" form="prefix">{</mo><mtable columnalign="left"><mtr><mtd><mi>n</mi><mo>+</mo><mn>10</mn><mo>+</mo><mi>q</mi><mo>=</mo><mn>44</mn></mtd></mtr><mtr><mtd><mi>n</mi><mo>+</mo><mn>10</mn><mo>−</mo><mi>q</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable></mrow></math> <span class="suite">donc 2(<i>n</i> + 10) = 46 &nbsp;et&nbsp; <span class="encadre"><i>n</i> = 13</span></span></p>
+  <p class="formule"><math displaystyle="true"><mrow><mo stretchy="true" symmetric="true" form="prefix">{</mo><mtable columnalign="left"><mtr><mtd><mi>n</mi><mo>+</mo><mn>10</mn><mo>+</mo><mi>q</mi><mo>=</mo><mn>22</mn></mtd></mtr><mtr><mtd><mi>n</mi><mo>+</mo><mn>10</mn><mo>−</mo><mi>q</mi><mo>=</mo><mn>4</mn></mtd></mtr></mtable></mrow></math> <span class="suite">donc 2(<i>n</i> + 10) = 26 &nbsp;et&nbsp; <span class="encadre"><i>n</i> = 3</span></span></p>
+
+  <p><strong>4. Vérifier et conclure.</strong> On a bien <i>S</i><sub>13</sub> = 441 = 21<sup>2</sup> et <i>S</i><sub>3</sub> = 81 = 9<sup>2</sup>. La somme cherchée est</p>
+  <p class="formule">13 + 3 = <span class="encadre">16</span></p>
+</details>
 
 <h2>Divisibilité</h2>
 <p><strong>Exercice 4.</strong> Trouver le plus grand entier <i>n</i> tel que <i>n</i><sup>3</sup> + 100 soit divisible par <i>n</i> + 10.</p>
