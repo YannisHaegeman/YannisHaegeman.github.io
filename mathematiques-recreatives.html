@@ -27,6 +27,7 @@
   .facteurs { border-collapse: collapse; margin: 1em 0 1em 1.5em; font-size: 1.1em; }
   .facteurs th, .facteurs td { padding: 0.25em 1em; text-align: center; }
   .facteurs th { border-bottom: 1.5px solid #111; font-weight: normal; }
+  .facteurs td:first-child { white-space: nowrap; }
   .facteurs .exclu { color: #777; }
   .partage { display: flex; margin: 1.2em 0 1.2em 1.5em; }
   .partage span { border: 1.5px solid #111; margin-right: -1.5px; padding: 0.4em 1em; text-align: center; }
@@ -63,6 +64,41 @@
   <li><i>n</i> est premier avec 6.</li>
   <li><i>n</i> est un nombre composé.</li>
 </ol>
+
+<p><strong>Exercice 12.</strong> Démontrer qu'il y a une infinité de nombres premiers de la forme 4<i>n</i> + 3, où <i>n</i> est un entier naturel. On pourra raisonner par l'absurde : supposer qu'il en existe un nombre fini <i>p</i><sub>1</sub>, …, <i>p</i><sub><i>N</i></sub> et considérer l'entier 4<i>p</i><sub>1</sub><i>p</i><sub>2</sub>…<i>p</i><sub><i>N</i></sub> − 1.</p>
+
+<details>
+  <summary>Démonstration, et pourquoi choisir cet entier</summary>
+
+  <p><strong>1. L'idée d'Euclide.</strong> Supposons qu'il n'y ait qu'un nombre fini de nombres premiers de la forme 4<i>n</i> + 3 : <i>p</i><sub>1</sub>, …, <i>p</i><sub><i>N</i></sub>. Notons <i>P</i> = <i>p</i><sub>1</sub><i>p</i><sub>2</sub>…<i>p</i><sub><i>N</i></sub> leur produit. Pour obtenir une contradiction, on veut fabriquer un nombre premier de cette forme qui n'est pas dans la liste. On cherche donc un entier <i>M</i> &gt; 1 qui vérifie deux conditions :</p>
+  <ul>
+    <li><strong>Condition A :</strong> aucun des <i>p</i><sub><i>i</i></sub> ne divise <i>M</i>.</li>
+    <li><strong>Condition B :</strong> <i>M</i> a au moins un facteur premier de la forme 4<i>n</i> + 3.</li>
+  </ul>
+
+  <p><strong>2. Comment garantir la condition A ?</strong> Il suffit de prendre un multiple de <i>P</i>, plus ou moins 1. Si <i>p</i><sub><i>i</i></sub> divisait à la fois ce multiple et <i>M</i>, il diviserait leur différence, donc 1, ce qui est impossible.</p>
+
+  <p><strong>3. Comment garantir la condition B ?</strong> Un nombre premier impair est de la forme 4<i>n</i> + 1 ou 4<i>n</i> + 3. Or un produit de nombres de la forme 4<i>n</i> + 1 est encore de cette forme :</p>
+  <p class="formule">(4<i>a</i> + 1)(4<i>b</i> + 1) = 4(4<i>ab</i> + <i>a</i> + <i>b</i>) + 1</p>
+  <p>Donc si <i>M</i> ≡ 3&nbsp;(mod&nbsp;4), alors <i>M</i> est impair et ses facteurs premiers ne peuvent pas être tous de la forme 4<i>n</i> + 1 : l'un d'eux au moins est de la forme 4<i>n</i> + 3. Il suffit donc que</p>
+  <p class="formule"><span class="encadre"><i>M</i> ≡ 3&nbsp;(mod&nbsp;4)</span></p>
+
+  <p><strong>4. Le choix de <i>M</i>.</strong> Essayons les candidats naturels :</p>
+  <table class="facteurs">
+    <tr><th><i>M</i></th><th>condition A</th><th><i>M</i> ≡ 3&nbsp;(mod&nbsp;4)</th></tr>
+    <tr class="exclu"><td><i>P</i> + 1</td><td>oui</td><td>pas toujours : 3 + 1 = 4</td></tr>
+    <tr class="exclu"><td>4<i>P</i> + 1</td><td>oui</td><td>jamais : <i>M</i> ≡ 1</td></tr>
+    <tr><td>4<i>P</i> − 1</td><td>oui</td><td>toujours : <i>M</i> ≡ −1 ≡ 3</td></tr>
+  </table>
+  <p>Le facteur 4 sert à contrôler le reste modulo 4, et le −1 donne le bon reste, car −1 ≡ 3&nbsp;(mod&nbsp;4). C'est pour cela que l'on choisit</p>
+  <p class="formule"><span class="encadre"><i>M</i> = 4<i>p</i><sub>1</sub><i>p</i><sub>2</sub>…<i>p</i><sub><i>N</i></sub> − 1</span></p>
+
+  <p><strong>5. La contradiction.</strong> La liste contient au moins 3, donc <i>M</i> ≥ 4 × 3 − 1 = 11 &gt; 1. Comme <i>M</i> ≡ 3&nbsp;(mod&nbsp;4), il a un facteur premier <i>q</i> de la forme 4<i>n</i> + 3. Par hypothèse, <i>q</i> est l'un des <i>p</i><sub><i>i</i></sub>, donc <i>q</i> divise 4<i>P</i>. Mais <i>q</i> divise aussi <i>M</i>, donc il divise</p>
+  <p class="formule">4<i>P</i> − <i>M</i> = 1</p>
+  <p>C'est absurde. Il y a donc une infinité de nombres premiers de la forme 4<i>n</i> + 3. ∎</p>
+
+  <p><strong>Remarque.</strong> L'entier <i>M</i> n'est pas forcément premier : c'est l'un de ses facteurs premiers qui manque à la liste. Par exemple, avec 3, 7 et 11, on trouve <i>M</i> = 4 × 231 − 1 = 923 = 13 × 71, et 71 = 4 × 17 + 3 est bien un nouveau nombre premier de cette forme.</p>
+</details>
 
 <h2>Binôme de Newton</h2>
 <p><strong>Exercice 2.</strong> Trouver le coefficient de <i>x</i><sup>2</sup> dans (1 + 3<i>x</i>)<sup>10</sup>.</p>
@@ -166,6 +202,16 @@
   <p><strong>6. Retirer ceux qui divisent <i>N</i>.</strong> Tout diviseur de <i>N</i> divise aussi <i>N</i><sup>2</sup>. Parmi les 325 diviseurs précédents, il faut donc retirer les diviseurs de <i>N</i> strictement inférieurs à <i>N</i>. Il y en a 176 − 1 = 175, car on ne compte pas <i>N</i> lui-même. Il reste</p>
   <p class="formule">325 − 175 = <span class="encadre">150 entiers</span></p>
 </details>
+
+<h2>Suite de Fibonacci</h2>
+<p><strong>Exercice 11.</strong> On considère la suite de Fibonacci définie par</p>
+<p class="formule"><i>F</i><sub>0</sub> = 0, &nbsp;<i>F</i><sub>1</sub> = 1, &nbsp;et pour tout <i>n</i> ∈ ℕ, &nbsp;<i>F</i><sub><i>n</i>+2</sub> = <i>F</i><sub><i>n</i></sub> + <i>F</i><sub><i>n</i>+1</sub>.</p>
+<ol type="a">
+  <li>Montrer que pour tout <i>n</i> ∈ ℕ, les entiers <i>F</i><sub><i>n</i></sub> et <i>F</i><sub><i>n</i>+1</sub> sont premiers entre eux.</li>
+  <li>Montrer que pour tout <i>n</i> ∈ ℕ, les entiers <i>F</i><sub><i>n</i></sub> et <i>F</i><sub><i>n</i>+2</sub> sont premiers entre eux.</li>
+  <li>Montrer que pour tout <i>n</i> ∈ ℕ, les entiers <i>F</i><sub><i>n</i></sub> et <i>F</i><sub><i>n</i>+3</sub> ont la même parité. Montrer qu'ils sont premiers entre eux lorsqu'ils sont impairs.</li>
+</ol>
+<p><strong>Indication.</strong> Quand on n'a plus rien, revenir à Euclide et à sa propriété fondamentale.</p>
 
 <h2>Calcul algébrique</h2>
 <p><strong>Exercice 7.</strong> Si <math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>, trouver la valeur de <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4.</p>
