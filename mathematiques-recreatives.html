@@ -27,13 +27,16 @@
   .facteurs { border-collapse: collapse; margin: 1em 0 1em 1.5em; font-size: 1.1em; }
   .facteurs th, .facteurs td { padding: 0.25em 1em; text-align: center; }
   .facteurs th { border-bottom: 1.5px solid #111; font-weight: normal; }
-  .facteurs td:last-child { text-align: left; }
   .facteurs .exclu { color: #777; }
+  .partage { display: flex; margin: 1.2em 0 1.2em 1.5em; }
+  .partage span { border: 1.5px solid #111; margin-right: -1.5px; padding: 0.4em 1em; text-align: center; }
 
   @media (max-width: 500px) {
     .facteurs { margin-left: 0; font-size: 1em; }
     .facteurs th, .facteurs td { padding: 0.25em 0.7em; }
     .suite { margin-left: 0; }
+    .partage { margin-left: 0; font-size: 0.9em; }
+    .partage span { padding: 0.4em; }
     .formule, .reduction { margin-left: 0; }
     .reduction { font-size: 0.95em; }
     .reduction td { padding-left: 0.2em; }
@@ -108,6 +111,62 @@
 <p><strong>Exercice 5.</strong> Trouver le reste de la division euclidienne de 5<sup>5555</sup> par 24.</p>
 <p><strong>Exercice 6.</strong> Trouver la somme de toutes les valeurs entières de <i>n</i> comprises entre 1 et 1998 pour lesquelles <i>n</i><sup>3</sup> − 30<i>n</i><sup>2</sup> + 100<i>n</i> est un multiple de 60. Résoudre cet exercice de deux façons différentes.</p>
 
+<h2>Diviseurs</h2>
+<p><strong>Exercice 10.</strong> Soit <i>N</i> = 2<sup>10</sup> × 3<sup>15</sup>. Tous les diviseurs considérés sont positifs.</p>
+<ol>
+  <li>Trouver le nombre de diviseurs de <i>N</i>.</li>
+  <li>Trouver le nombre de valeurs de <i>a</i> pour lesquelles l'équation <i>x</i><sup>2</sup> − <i>a</i><i>x</i> + <i>N</i> = 0 a ses deux solutions entières.</li>
+  <li>Trouver le nombre <i>k</i> de diviseurs de <i>N</i> qui sont des carrés parfaits, puis le nombre de diviseurs de <i>k</i>.</li>
+  <li>Trouver le nombre de diviseurs de <i>N</i> strictement inférieurs à <math><msqrt><mi>N</mi></msqrt></math>.</li>
+  <li>Trouver le nombre de diviseurs de <i>N</i><sup>2</sup> strictement inférieurs à <i>N</i>.</li>
+  <li>Trouver le nombre d'entiers strictement inférieurs à <i>N</i> qui divisent <i>N</i><sup>2</sup> mais ne divisent pas <i>N</i>.</li>
+</ol>
+
+<details>
+  <summary>Correction</summary>
+
+  <p><strong>1. Compter les diviseurs.</strong> Un diviseur de <i>N</i> s'écrit 2<sup><i>u</i></sup> × 3<sup><i>v</i></sup>, avec 0 ≤ <i>u</i> ≤ 10 et 0 ≤ <i>v</i> ≤ 15. Il y a 11 choix pour <i>u</i> et 16 choix pour <i>v</i>, donc</p>
+  <p class="formule">11 × 16 = <span class="encadre">176 diviseurs</span></p>
+
+  <p><strong>2. Passer par les racines.</strong> Si <i>α</i> et <i>β</i> sont les deux solutions entières (éventuellement égales), alors</p>
+  <p class="formule"><math displaystyle="true"><mrow><mo stretchy="true" symmetric="true" form="prefix">{</mo><mtable columnalign="left"><mtr><mtd><mi>α</mi><mo>+</mo><mi>β</mi><mo>=</mo><mi>a</mi></mtd></mtr><mtr><mtd><mi>α</mi><mi>β</mi><mo>=</mo><mi>N</mi></mtd></mtr></mtable></mrow></math></p>
+  <p>Comme <i>α</i><i>β</i> = <i>N</i> &gt; 0, les deux solutions ont le même signe.</p>
+  <ul>
+    <li><strong>Solutions positives :</strong> <i>α</i> et <i>β</i> sont deux diviseurs de <i>N</i> dont le produit vaut <i>N</i>. Les 176 diviseurs se regroupent en 176 / 2 = 88 paires, car <i>N</i> n'est pas un carré parfait (l'exposant 15 est impair).</li>
+    <li><strong>Solutions négatives :</strong> on change les deux signes, ce qui donne 88 autres paires, et <i>a</i> devient −<i>a</i>.</li>
+  </ul>
+  <p>Deux paires différentes donnent toujours deux valeurs de <i>a</i> différentes : si elles avaient la même somme et le même produit, elles seraient solutions de la même équation, donc égales. Il y a donc</p>
+  <p class="formule">88 × 2 = <span class="encadre">176 valeurs de <i>a</i></span></p>
+
+  <p><strong>3. Compter les carrés parfaits.</strong> Le diviseur 2<sup><i>u</i></sup> × 3<sup><i>v</i></sup> est un carré parfait si et seulement si <i>u</i> et <i>v</i> sont pairs :</p>
+  <table class="facteurs">
+    <tr><th></th><th>valeurs possibles</th><th>nombre de choix</th></tr>
+    <tr><td><i>u</i></td><td>0, 2, 4, 6, 8, 10</td><td>6</td></tr>
+    <tr><td><i>v</i></td><td>0, 2, 4, 6, 8, 10, 12, 14</td><td>8</td></tr>
+  </table>
+  <p class="formule"><i>k</i> = 6 × 8 = <span class="encadre">48</span></p>
+  <p>Or 48 = 2<sup>4</sup> × 3<sup>1</sup>, donc <i>k</i> a</p>
+  <p class="formule">5 × 2 = <span class="encadre">10 diviseurs</span></p>
+
+  <p><strong>4. Regrouper par paires.</strong> On range les diviseurs dans l'ordre croissant : <i>d</i><sub>1</sub> &lt; <i>d</i><sub>2</sub> &lt; … &lt; <i>d</i><sub>176</sub>. On associe le plus petit au plus grand, et ainsi de suite, de sorte que chaque produit vaut <i>N</i> :</p>
+  <table class="facteurs">
+    <tr><th>&lt; <math><msqrt><mi>N</mi></msqrt></math></th><th>&gt; <math><msqrt><mi>N</mi></msqrt></math></th><th>produit</th></tr>
+    <tr><td><i>d</i><sub>1</sub></td><td><i>d</i><sub>176</sub></td><td><i>N</i></td></tr>
+    <tr><td><i>d</i><sub>2</sub></td><td><i>d</i><sub>175</sub></td><td><i>N</i></td></tr>
+    <tr><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+    <tr><td><i>d</i><sub>88</sub></td><td><i>d</i><sub>89</sub></td><td><i>N</i></td></tr>
+  </table>
+  <p>Dans chaque paire, le plus petit facteur est inférieur à <math><msqrt><mi>N</mi></msqrt></math> et le plus grand est supérieur à <math><msqrt><mi>N</mi></msqrt></math> (c'est la <a href="theorie-des-nombres.html">première inégalité</a>). Aucun n'est égal à <math><msqrt><mi>N</mi></msqrt></math>, car <i>N</i> n'est pas un carré parfait. Il y a donc</p>
+  <p class="formule">176 / 2 = <span class="encadre">88 diviseurs</span></p>
+
+  <p><strong>5. Même idée avec <i>N</i><sup>2</sup>.</strong> On a <i>N</i><sup>2</sup> = 2<sup>20</sup> × 3<sup>30</sup>, qui a 21 × 31 = 651 diviseurs. Ce nombre est impair, car <i>N</i><sup>2</sup> est un carré parfait. Le diviseur du milieu, <i>d</i><sub>326</sub>, est associé à lui-même : c'est <i>N</i>.</p>
+  <div class="partage"><span><i>d</i><sub>1</sub>, …, <i>d</i><sub>325</sub><br>325 diviseurs &lt; <i>N</i></span><span><i>d</i><sub>326</sub><br>= <i>N</i></span><span><i>d</i><sub>327</sub>, …, <i>d</i><sub>651</sub><br>325 diviseurs &gt; <i>N</i></span></div>
+  <p class="formule">(651 − 1) / 2 = <span class="encadre">325 diviseurs</span></p>
+
+  <p><strong>6. Retirer ceux qui divisent <i>N</i>.</strong> Tout diviseur de <i>N</i> divise aussi <i>N</i><sup>2</sup>. Parmi les 325 diviseurs précédents, il faut donc retirer les diviseurs de <i>N</i> strictement inférieurs à <i>N</i>. Il y en a 176 − 1 = 175, car on ne compte pas <i>N</i> lui-même. Il reste</p>
+  <p class="formule">325 − 175 = <span class="encadre">150 entiers</span></p>
+</details>
+
 <h2>Calcul algébrique</h2>
 <p><strong>Exercice 7.</strong> Si <math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>, trouver la valeur de <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4.</p>
 
@@ -135,7 +194,7 @@
 
 <!-- Pour ajouter une catégorie : copiez un titre <h2> et ses exercices ici. -->
 
-<footer>Dernière mise à jour : 27 décembre 2026</footer>
+<footer>Dernière mise à jour : 28 décembre 2026</footer>
 
 </body>
 </html>

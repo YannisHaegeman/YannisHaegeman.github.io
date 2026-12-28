@@ -255,9 +255,21 @@ Les entiers entre 1 et 8 premiers avec 8 sont 1, 3, 5, 7, donc <i>φ</i>(8) = 4.
 <p class="formule">46! + 43 ≡ −1 + 43 ≡ 42&nbsp;(mod&nbsp;47)</p>
 <p>Le reste est 42.</p>
 
+<h2>Une première inégalité</h2>
+
+<p>Soit <i>N</i> un entier strictement positif. Supposons que <i>N</i> = <i>D</i><sub>1</sub> × <i>D</i><sub>2</sub>, où <i>D</i><sub>1</sub> et <i>D</i><sub>2</sub> sont des entiers positifs avec <i>D</i><sub>1</sub> ≤ <i>D</i><sub>2</sub>. Alors</p>
+<p class="formule"><math displaystyle="true"><msub><mi>D</mi><mn>1</mn></msub><mo>≤</mo><msqrt><mi>N</mi></msqrt></math> &nbsp;et&nbsp; <math displaystyle="true"><msub><mi>D</mi><mn>2</mn></msub><mo>≥</mo><msqrt><mi>N</mi></msqrt></math></p>
+<p>En effet, il est impossible que les deux facteurs soient strictement supérieurs à <math><msqrt><mi>N</mi></msqrt></math> en même temps, car leur produit dépasserait <i>N</i>. Le plus petit des deux, <i>D</i><sub>1</sub>, est donc inférieur ou égal à <math><msqrt><mi>N</mi></msqrt></math>.</p>
+<p>De même, il est impossible que les deux facteurs soient strictement inférieurs à <math><msqrt><mi>N</mi></msqrt></math> en même temps, car leur produit serait plus petit que <i>N</i>. Le plus grand des deux, <i>D</i><sub>2</sub>, est donc supérieur ou égal à <math><msqrt><mi>N</mi></msqrt></math>.</p>
+
+<p><strong>Application aux nombres premiers.</strong> Si un entier <i>N</i> ≥ 2 n'est pas premier, on peut écrire <i>N</i> = <i>D</i><sub>1</sub> × <i>D</i><sub>2</sub> avec 1 &lt; <i>D</i><sub>1</sub> ≤ <i>D</i><sub>2</sub>. Alors <i>D</i><sub>1</sub> ≤ <math><msqrt><mi>N</mi></msqrt></math>, et tout facteur premier de <i>D</i><sub>1</sub> est un diviseur premier de <i>N</i> inférieur ou égal à <math><msqrt><mi>N</mi></msqrt></math>.</p>
+<p>Donc, pour savoir si <i>N</i> est premier, il suffit de tester les nombres premiers inférieurs ou égaux à <math><msqrt><mi>N</mi></msqrt></math> : si aucun ne divise <i>N</i>, alors <i>N</i> est premier.</p>
+
+<p><strong>Exemple.</strong> 97 est-il premier ? Comme 97 &lt; 100 = 10<sup>2</sup>, on a <math><msqrt><mn>97</mn></msqrt><mo>&lt;</mo><mn>10</mn></math>. Il suffit donc de tester 2, 3, 5 et 7. Aucun ne divise 97, donc 97 est premier.</p>
+
 <!-- Pour ajouter une partie : copiez un titre <h2> et son contenu ici. -->
 
-<footer>Dernière mise à jour : 24 décembre 2026</footer>
+<footer>Dernière mise à jour : 28 décembre 2026</footer>
 
 </body>
 </html>
