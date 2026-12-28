@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les énoncés - Yannis Haegeman</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  sup, sub { font-size: 0.75em; line-height: 0; }
+  math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
+  mtd { text-align: left; }
+  h3 { font-size: 1.05em; font-style: italic; margin: 1.8em 0 0.8em; }
+  .enonce { margin: 1.3em 0; padding-left: 1em; border-left: 2px solid #999; }
+  .enonce p { margin: 0.5em 0; }
+  .enonce .formule { font-size: 1.1em; margin: 0.7em 0 0.7em 1.5em; }
+  @media (max-width: 500px) { .enonce .formule { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<p><a href="index.html">← Accueil</a></p>
+
+<h1>Les énoncés</h1>
+<p>Recueil d'énoncés de théorèmes.</p>
+
+<h2>Arithmétique</h2>
+
+<h3>Divisibilité</h3>
+
+<div class="enonce">
+<p><strong>Division euclidienne.</strong> Soient <i>a</i> ∈ ℤ et <i>b</i> ∈ ℕ avec <i>b</i> ≥ 1. Il existe un unique couple d'entiers (<i>q</i>, <i>r</i>) tel que</p>
+<p class="formule"><i>a</i> = <i>bq</i> + <i>r</i> &nbsp;et&nbsp; 0 ≤ <i>r</i> &lt; <i>b</i></p>
+</div>
+
+<div class="enonce">
+<p><strong>Propriété fondamentale de l'algorithme d'Euclide.</strong> Soient <i>a</i>, <i>b</i>, <i>q</i>, <i>r</i> des entiers tels que <i>a</i> = <i>bq</i> + <i>r</i>. Alors</p>
+<p class="formule">pgcd(<i>a</i>, <i>b</i>) = pgcd(<i>b</i>, <i>r</i>)</p>
+</div>
+
+<div class="enonce">
+<p><strong>Identité de Bézout.</strong> Soient <i>a</i> et <i>b</i> deux entiers non tous les deux nuls. Il existe des entiers <i>u</i> et <i>v</i> tels que</p>
+<p class="formule"><i>au</i> + <i>bv</i> = pgcd(<i>a</i>, <i>b</i>)</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème de Bézout.</strong> Deux entiers <i>a</i> et <i>b</i> sont premiers entre eux si et seulement s'il existe des entiers <i>u</i> et <i>v</i> tels que</p>
+<p class="formule"><i>au</i> + <i>bv</i> = 1</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème de Gauss.</strong> Soient <i>a</i>, <i>b</i>, <i>c</i> des entiers. Si <i>a</i> divise <i>bc</i> et si <i>a</i> est premier avec <i>b</i>, alors <i>a</i> divise <i>c</i>.</p>
+</div>
+
+<div class="enonce">
+<p><strong>Corollaire.</strong> Soient <i>a</i>, <i>b</i>, <i>c</i> des entiers. Si <i>a</i> et <i>b</i> divisent <i>c</i> et si <i>a</i> et <i>b</i> sont premiers entre eux, alors <i>ab</i> divise <i>c</i>.</p>
+</div>
+
+<h3>Nombres premiers</h3>
+
+<div class="enonce">
+<p><strong>Lemme d'Euclide.</strong> Soit <i>p</i> un nombre premier, et soient <i>a</i> et <i>b</i> deux entiers. Si <i>p</i> divise <i>ab</i>, alors <i>p</i> divise <i>a</i> ou <i>p</i> divise <i>b</i>.</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème fondamental de l'arithmétique.</strong> Tout entier <i>n</i> ≥ 2 s'écrit de manière unique sous la forme</p>
+<p class="formule"><i>n</i> = <i>p</i><sub>1</sub><sup><i>α</i><sub>1</sub></sup> × <i>p</i><sub>2</sub><sup><i>α</i><sub>2</sub></sup> × … × <i>p</i><sub><i>r</i></sub><sup><i>α</i><sub><i>r</i></sub></sup></p>
+<p>où <i>r</i> ≥ 1, <i>p</i><sub>1</sub> &lt; <i>p</i><sub>2</sub> &lt; … &lt; <i>p</i><sub><i>r</i></sub> sont des nombres premiers et <i>α</i><sub>1</sub>, <i>α</i><sub>2</sub>, …, <i>α</i><sub><i>r</i></sub> sont des entiers supérieurs ou égaux à 1.</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème d'Euclide.</strong> Il existe une infinité de nombres premiers.</p>
+</div>
+
+<h3>Congruences</h3>
+
+<div class="enonce">
+<p><strong>Inversibilité modulo <i>n</i>.</strong> Soient <i>n</i> ≥ 2 et <i>a</i> un entier. Il existe un entier <i>b</i> tel que <i>ab</i> ≡ 1&nbsp;(mod&nbsp;<i>n</i>) si et seulement si <i>a</i> est premier avec <i>n</i>.</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème des restes chinois.</strong> Soient <i>m</i> et <i>n</i> deux entiers strictement positifs et premiers entre eux, et soient <i>a</i> et <i>b</i> deux entiers. Le système</p>
+<p class="formule"><math displaystyle="true"><mrow><mo stretchy="true" symmetric="true" form="prefix">{</mo><mtable columnalign="left"><mtr><mtd><mi>x</mi><mo>≡</mo><mi>a</mi><mspace width="0.6em"/><mo stretchy="false">(</mo><mi>mod</mi><mspace width="0.3em"/><mi>m</mi><mo stretchy="false">)</mo></mtd></mtr><mtr><mtd><mi>x</mi><mo>≡</mo><mi>b</mi><mspace width="0.6em"/><mo stretchy="false">(</mo><mi>mod</mi><mspace width="0.3em"/><mi>n</mi><mo stretchy="false">)</mo></mtd></mtr></mtable></mrow></math></p>
+<p>a au moins une solution entière, et cette solution est unique modulo <i>mn</i>.</p>
+</div>
+
+<div class="enonce">
+<p><strong>Petit théorème de Fermat.</strong> Soient <i>p</i> un nombre premier et <i>a</i> un entier. Alors</p>
+<p class="formule"><i>a</i><sup><i>p</i></sup> ≡ <i>a</i>&nbsp;(mod&nbsp;<i>p</i>)</p>
+<p>Si de plus <i>p</i> ne divise pas <i>a</i>, alors</p>
+<p class="formule"><i>a</i><sup><i>p</i>−1</sup> ≡ 1&nbsp;(mod&nbsp;<i>p</i>)</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème d'Euler.</strong> Soient <i>n</i> ≥ 1 et <i>a</i> un entier premier avec <i>n</i>. Alors</p>
+<p class="formule"><i>a</i><sup><i>φ</i>(<i>n</i>)</sup> ≡ 1&nbsp;(mod&nbsp;<i>n</i>)</p>
+<p>où <i>φ</i> est la <a href="theorie-des-nombres.html">fonction indicatrice d'Euler</a>.</p>
+</div>
+
+<div class="enonce">
+<p><strong>Théorème de Wilson.</strong> Un entier <i>n</i> ≥ 2 est premier si et seulement si</p>
+<p class="formule">(<i>n</i> − 1)! ≡ −1&nbsp;(mod&nbsp;<i>n</i>)</p>
+</div>
+
+<!-- Pour ajouter un domaine : copiez un titre <h2> et ses énoncés ici. -->
+
+<footer>Dernière mise à jour : 28 décembre 2026</footer>
+
+</body>
+</html>
