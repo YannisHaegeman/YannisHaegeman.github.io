@@ -168,8 +168,42 @@
 <p><strong>Exercice 8.</strong> Trouver le reste de la division euclidienne de 5<sup>5555</sup> par 24.</p>
 <p><strong>Exercice 9.</strong> Trouver la somme de toutes les valeurs entières de <i>n</i> comprises entre 1 et 1998 pour lesquelles <i>n</i><sup>3</sup> − 30<i>n</i><sup>2</sup> + 100<i>n</i> est un multiple de 60. Résoudre cet exercice de deux façons différentes.</p>
 
+<p><strong>Exercice 10.</strong> Déterminer les entiers naturels <i>n</i> ∈ ℕ pour lesquels 13 divise 5<sup>2<i>n</i></sup> + 5<sup><i>n</i></sup>.</p>
+
+<details>
+  <summary>Correction</summary>
+
+  <p><strong>1. Factoriser.</strong> Comme 5<sup>2<i>n</i></sup> = 5<sup><i>n</i></sup> × 5<sup><i>n</i></sup>, on a</p>
+  <p class="formule">5<sup>2<i>n</i></sup> + 5<sup><i>n</i></sup> = 5<sup><i>n</i></sup>(5<sup><i>n</i></sup> + 1)</p>
+
+  <p><strong>2. Se débarrasser du facteur 5<sup><i>n</i></sup>.</strong> 13 est premier et ne divise pas 5, donc 13 est premier avec 5<sup><i>n</i></sup>. D'après le <a href="enonces.html">théorème de Gauss</a>, si 13 divise le produit 5<sup><i>n</i></sup>(5<sup><i>n</i></sup> + 1), alors 13 divise 5<sup><i>n</i></sup> + 1. La réciproque est immédiate. On cherche donc les <i>n</i> tels que</p>
+  <p class="formule"><span class="encadre">5<sup><i>n</i></sup> ≡ −1&nbsp;(mod&nbsp;13)</span></p>
+
+  <p><strong>3. Étudier les puissances de 5 modulo 13.</strong> On remarque que</p>
+  <p class="formule">5<sup>2</sup> = 25 ≡ −1&nbsp;(mod&nbsp;13)</p>
+  <p class="formule">5<sup>4</sup> = (5<sup>2</sup>)<sup>2</sup> ≡ (−1)<sup>2</sup> ≡ 1&nbsp;(mod&nbsp;13)</p>
+
+  <p>Les puissances de 5 se répètent donc de 4 en 4 : si <i>n</i> = 4<i>k</i> + <i>r</i> avec 0 ≤ <i>r</i> ≤ 3, alors</p>
+  <p class="formule">5<sup><i>n</i></sup> = (5<sup>4</sup>)<sup><i>k</i></sup> × 5<sup><i>r</i></sup> ≡ 5<sup><i>r</i></sup>&nbsp;(mod&nbsp;13)</p>
+
+  <p>Il suffit de regarder les quatre restes possibles :</p>
+  <table class="facteurs">
+    <tr><th>reste <i>r</i> de <i>n</i> modulo 4</th><th>5<sup><i>n</i></sup> modulo 13</th><th>5<sup><i>n</i></sup> + 1 modulo 13</th></tr>
+    <tr class="exclu"><td>0</td><td>1</td><td>2</td></tr>
+    <tr class="exclu"><td>1</td><td>5</td><td>6</td></tr>
+    <tr><td>2</td><td>12 ≡ −1</td><td>0</td></tr>
+    <tr class="exclu"><td>3</td><td>8</td><td>9</td></tr>
+  </table>
+
+  <p><strong>4. Conclure.</strong> Seul le reste 2 convient. Donc 13 divise 5<sup>2<i>n</i></sup> + 5<sup><i>n</i></sup> si et seulement si</p>
+  <p class="formule"><span class="encadre"><i>n</i> = 4<i>k</i> + 2, avec <i>k</i> ∈ ℕ</span></p>
+  <p>c'est-à-dire <i>n</i> = 2, 6, 10, 14, …</p>
+
+  <p><strong>Vérification.</strong> Pour <i>n</i> = 2, on a 5<sup>4</sup> + 5<sup>2</sup> = 625 + 25 = 650 = 13 × 50.</p>
+</details>
+
 <h2>Diviseurs</h2>
-<p><strong>Exercice 10.</strong> Soit <i>N</i> = 2<sup>10</sup> × 3<sup>15</sup>. Tous les diviseurs considérés sont positifs.</p>
+<p><strong>Exercice 11.</strong> Soit <i>N</i> = 2<sup>10</sup> × 3<sup>15</sup>. Tous les diviseurs considérés sont positifs.</p>
 <ol>
   <li>Trouver le nombre de diviseurs de <i>N</i>.</li>
   <li>Trouver le nombre de valeurs de <i>a</i> pour lesquelles l'équation <i>x</i><sup>2</sup> − <i>a</i><i>x</i> + <i>N</i> = 0 a ses deux solutions entières.</li>
@@ -225,7 +259,7 @@
 </details>
 
 <h2>Suite de Fibonacci</h2>
-<p><strong>Exercice 11.</strong> On considère la suite de Fibonacci définie par</p>
+<p><strong>Exercice 12.</strong> On considère la suite de Fibonacci définie par</p>
 <p class="formule"><i>F</i><sub>0</sub> = 0, &nbsp;<i>F</i><sub>1</sub> = 1, &nbsp;et pour tout <i>n</i> ∈ ℕ, &nbsp;<i>F</i><sub><i>n</i>+2</sub> = <i>F</i><sub><i>n</i></sub> + <i>F</i><sub><i>n</i>+1</sub>.</p>
 <ol type="a">
   <li>Montrer que pour tout <i>n</i> ∈ ℕ, les entiers <i>F</i><sub><i>n</i></sub> et <i>F</i><sub><i>n</i>+1</sub> sont premiers entre eux.</li>
@@ -235,7 +269,7 @@
 <p><strong>Indication.</strong> Quand on n'a plus rien, revenir à Euclide et à sa propriété fondamentale.</p>
 
 <h2>Calcul algébrique</h2>
-<p><strong>Exercice 12.</strong> Si <math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>, trouver la valeur de <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4.</p>
+<p><strong>Exercice 13.</strong> Si <math displaystyle="true"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>+</mo><msqrt><mn>3</mn></msqrt></mrow></mfrac></math>, trouver la valeur de <i>x</i><sup>3</sup> − <i>x</i><sup>2</sup> − 11<i>x</i> + 4.</p>
 
 <details>
   <summary>Correction par la méthode de réduction</summary>
@@ -261,7 +295,7 @@
 
 <!-- Pour ajouter une catégorie : copiez un titre <h2> et ses exercices ici. -->
 
-<footer>Dernière mise à jour : 28 décembre 2026</footer>
+<footer>Dernière mise à jour : 30 décembre 2026</footer>
 
 </body>
 </html>
