@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recueil d'exercices - Yannis Haegeman</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  sup, sub { font-size: 0.75em; line-height: 0; }
+  math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
+  mtd { text-align: left; }
+  h3 { font-size: 1.05em; font-style: italic; margin: 1.8em 0 0.8em; }
+  li { margin: 0.5em 0; }
+  details { margin: 0.6em 0 1.6em; }
+  summary { cursor: pointer; color: #0000cc; }
+  .formule { font-size: 1.1em; margin: 0.8em 0 0.8em 1.5em; }
+  .formule math { padding: 0.25em 0; }
+  .encadre { display: inline-block; border: 1.5px solid #111; padding: 0.1em 0.5em; }
+
+  /* Calculs alignés sur plusieurs lignes */
+  .calcul { border-collapse: collapse; margin: 0.8em 0 0.8em 1.5em; font-size: 1.1em; }
+  .calcul td { padding: 0.25em 0.8em 0.25em 0; vertical-align: top; }
+  .calcul td:first-child { white-space: nowrap; }
+
+  @media (max-width: 500px) {
+    .formule, .calcul { margin-left: 0; }
+    .calcul { font-size: 0.95em; }
+    .calcul td { padding-right: 0.35em; }
+  }
+</style>
+</head>
+<body>
+
+<p><a href="index.html">← Accueil</a></p>
+
+<h1>Recueil d'exercices</h1>
+
+<h2>Théorie des nombres</h2>
+
+<h3>Divisibilité et division euclidienne</h3>
+
+<p id="ex1"><strong>Exercice 1 (division euclidienne).</strong> Soient <i>a</i> et <i>b</i> deux entiers relatifs, avec <i>b</i> ≠ 0. Démontrer qu'il existe un unique couple d'entiers (<i>q</i>, <i>r</i>) tel que</p>
+<p class="formule"><i>a</i> = <i>bq</i> + <i>r</i> &nbsp;et&nbsp; 0 ≤ <i>r</i> &lt; |<i>b</i>|</p>
+
+<p id="ex2"><strong>Exercice 2.</strong> Soient <i>a</i> et <i>b</i> deux entiers relatifs, avec <i>b</i> ≠ 0. Démontrer que <i>b</i> divise <i>a</i> si et seulement si le reste de la division euclidienne de <i>a</i> par <i>b</i> est nul.</p>
+
+<p id="ex3"><strong>Exercice 3.</strong> Démontrer que la relation de divisibilité est une relation d'ordre sur l'ensemble des entiers naturels.</p>
+
+<p id="ex4"><strong>Exercice 4.</strong> Soit <i>c</i> un entier relatif.</p>
+<ol>
+  <li>Soient <i>a</i> et <i>b</i> des entiers relatifs. Démontrer que si <i>c</i> divise <i>a</i> et <i>b</i>, alors <i>c</i> divise l'entier <i>ka</i> + ℓ<i>b</i> quels que soient <i>k</i>, ℓ ∈ ℤ. En particulier, <i>c</i> divise la somme <i>a</i> + <i>b</i>, la différence <i>a</i> − <i>b</i>, tout multiple <i>ka</i> de <i>a</i> et tout multiple ℓ<i>b</i> de <i>b</i>.</li>
+  <li>Soient <i>a</i> et <i>a</i>′ deux entiers dont la différence est un multiple de <i>c</i>. Démontrer que <i>c</i> divise <i>a</i> si et seulement si <i>c</i> divise <i>a</i>′.</li>
+</ol>
+
+<h3>PGCD, Bézout et Gauss</h3>
+
+<p>Dans la suite, <i>D</i>(<i>a</i>, <i>b</i>) désigne l'ensemble des diviseurs communs à <i>a</i> et <i>b</i>, et <i>a</i> ∧ <i>b</i> désigne leur pgcd, noté aussi pgcd(<i>a</i>, <i>b</i>).</p>
+
+<p id="ex5"><strong>Exercice 5 (lemme d'Euclide).</strong> Soient <i>a</i> et <i>b</i> deux entiers. Démontrer que pour tout ℓ ∈ ℕ, on a</p>
+<p class="formule"><i>D</i>(<i>a</i>, <i>b</i>) = <i>D</i>(<i>a</i> − ℓ<i>b</i>, <i>b</i>)</p>
+<p>En particulier, pgcd(<i>a</i>, <i>b</i>) = pgcd(<i>a</i> − ℓ<i>b</i>, <i>b</i>).</p>
+
+<p id="ex6"><strong>Exercice 6 (théorème de Bézout).</strong> Soient <i>a</i> et <i>b</i> deux entiers naturels, avec <i>b</i> ≠ 0. Démontrer qu'il existe des entiers relatifs <i>u</i> et <i>v</i> tels que</p>
+<p class="formule"><i>au</i> + <i>bv</i> = <i>a</i> ∧ <i>b</i></p>
+<details>
+  <summary>Correction : avec l'algorithme d'Euclide</summary>
+<p>On pose <i>r</i><sub>0</sub> = <i>a</i> et <i>r</i><sub>1</sub> = <i>b</i>, et on note</p>
+<p class="formule"><i>r</i><sub><i>k</i>+2</sub> = <i>r</i><sub><i>k</i></sub> − <i>q</i><sub><i>k</i>+2</sub> <i>r</i><sub><i>k</i>+1</sub></p>
+<p>les restes successifs de l'algorithme d'Euclide, où <i>r</i><sub><i>n</i></sub> est le dernier reste non nul. Démontrons que pour tout <i>k</i> entre 0 et <i>n</i>, il existe <i>u</i><sub><i>k</i></sub>, <i>v</i><sub><i>k</i></sub> ∈ ℤ tels que</p>
+<p class="formule"><span class="encadre"><i>r</i><sub><i>k</i></sub> = <i>au</i><sub><i>k</i></sub> + <i>bv</i><sub><i>k</i></sub></span></p>
+<p><strong>Initialisation.</strong> On vérifie les deux premiers rangs :</p>
+<table class="calcul">
+  <tr><td><i>k</i> = 0 :</td><td><i>r</i><sub>0</sub> = <i>a</i> = <i>a</i> × 1 + <i>b</i> × 0</td><td>avec <i>u</i><sub>0</sub> = 1 et <i>v</i><sub>0</sub> = 0</td></tr>
+  <tr><td><i>k</i> = 1 :</td><td><i>r</i><sub>1</sub> = <i>b</i> = <i>a</i> × 0 + <i>b</i> × 1</td><td>avec <i>u</i><sub>1</sub> = 0 et <i>v</i><sub>1</sub> = 1</td></tr>
+</table>
+<p><strong>Hérédité.</strong> Soit <i>k</i> ≥ 0 avec <i>k</i> + 2 ≤ <i>n</i>. Supposons que <i>r</i><sub><i>k</i></sub> = <i>au</i><sub><i>k</i></sub> + <i>bv</i><sub><i>k</i></sub> et <i>r</i><sub><i>k</i>+1</sub> = <i>au</i><sub><i>k</i>+1</sub> + <i>bv</i><sub><i>k</i>+1</sub>, avec <i>u</i><sub><i>k</i></sub>, <i>v</i><sub><i>k</i></sub>, <i>u</i><sub><i>k</i>+1</sub>, <i>v</i><sub><i>k</i>+1</sub> ∈ ℤ. Alors</p>
+<table class="calcul">
+  <tr><td><i>r</i><sub><i>k</i>+2</sub></td><td>= <i>r</i><sub><i>k</i></sub> − <i>q</i><sub><i>k</i>+2</sub> <i>r</i><sub><i>k</i>+1</sub></td></tr>
+  <tr><td></td><td>= (<i>au</i><sub><i>k</i></sub> + <i>bv</i><sub><i>k</i></sub>) − <i>q</i><sub><i>k</i>+2</sub>(<i>au</i><sub><i>k</i>+1</sub> + <i>bv</i><sub><i>k</i>+1</sub>)</td></tr>
+  <tr><td></td><td>= <i>a</i>(<i>u</i><sub><i>k</i></sub> − <i>q</i><sub><i>k</i>+2</sub><i>u</i><sub><i>k</i>+1</sub>) + <i>b</i>(<i>v</i><sub><i>k</i></sub> − <i>q</i><sub><i>k</i>+2</sub><i>v</i><sub><i>k</i>+1</sub>)</td></tr>
+</table>
+<p>On pose</p>
+<p class="formule"><math displaystyle="true"><mrow><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><msub><mi>u</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>2</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>u</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>q</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>2</mn></mrow></msub><mspace width="0.167em" /><msub><mi>u</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mtd></mtr><mtr><mtd columnalign="left"><msub><mi>v</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>2</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>v</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>q</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>2</mn></mrow></msub><mspace width="0.167em" /><msub><mi>v</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mtd></mtr></mtable></mrow></mrow></math></p>
+<p>Ce sont bien des entiers, et <i>r</i><sub><i>k</i>+2</sub> = <i>au</i><sub><i>k</i>+2</sub> + <i>bv</i><sub><i>k</i>+2</sub>. La propriété est donc vraie au rang <i>k</i> + 2 : elle est héréditaire.</p>
+<p><strong>Conclusion.</strong> Pour tout <i>k</i> entre 0 et <i>n</i>, on a <i>r</i><sub><i>k</i></sub> = <i>au</i><sub><i>k</i></sub> + <i>bv</i><sub><i>k</i></sub>. Or le dernier reste non nul <i>r</i><sub><i>n</i></sub> est le pgcd de <i>a</i> et <i>b</i> (conséquence du <a href="#ex5">lemme d'Euclide</a>). Pour <i>k</i> = <i>n</i>, on obtient donc</p>
+<p class="formule"><span class="encadre"><i>a</i> ∧ <i>b</i> = <i>r</i><sub><i>n</i></sub> = <i>au</i><sub><i>n</i></sub> + <i>bv</i><sub><i>n</i></sub></span> ∎</p>
+</details>
+
+<p id="ex7"><strong>Exercice 7.</strong> Soient <i>a</i> et <i>b</i> deux entiers naturels, et <i>u</i> et <i>v</i> deux entiers relatifs. Démontrer que l'entier <i>m</i> = <i>au</i> + <i>bv</i> est un multiple du pgcd <i>a</i> ∧ <i>b</i>.</p>
+
+<p id="ex8"><strong>Exercice 8.</strong> Démontrer que les entiers <i>a</i> et <i>b</i> sont premiers entre eux si et seulement s'il existe des entiers relatifs <i>u</i> et <i>v</i> tels que <i>au</i> + <i>bv</i> = 1.</p>
+
+<p id="ex9"><strong>Exercice 9 (propriété fondamentale du pgcd).</strong> Démontrer que les diviseurs communs aux deux entiers <i>a</i> et <i>b</i> sont exactement les diviseurs de leur pgcd. Autrement dit, pour tout <i>k</i> ∈ ℕ,</p>
+<p class="formule"><i>k</i> | <i>a</i> ∧ <i>b</i> &nbsp;⇔&nbsp; (<i>k</i> | <i>a</i> &nbsp;et&nbsp; <i>k</i> | <i>b</i>)</p>
+
+<p id="ex10"><strong>Exercice 10.</strong> Soient <i>a</i>, <i>b</i>, <i>c</i> des entiers. Démontrer que si <i>a</i> ∧ <i>b</i> = 1 et <i>a</i> ∧ <i>c</i> = 1, alors <i>a</i> ∧ <i>bc</i> = 1.</p>
+
+<p id="ex11"><strong>Exercice 11 (lemme de Gauss).</strong> Soient <i>a</i>, <i>b</i>, <i>c</i> des entiers. Démontrer que si <i>a</i> divise <i>bc</i> et si <i>a</i> ∧ <i>b</i> = 1, alors <i>a</i> divise <i>c</i>.</p>
+
+<p id="ex12"><strong>Exercice 12.</strong> Soient <i>a</i>, <i>b</i>, <i>c</i> des entiers, avec <i>a</i> et <i>b</i> premiers entre eux. Démontrer que si <i>a</i> | <i>c</i> et <i>b</i> | <i>c</i>, alors <i>ab</i> | <i>c</i>.</p>
+
+<h3>Nombres premiers</h3>
+
+<p id="ex13"><strong>Exercice 13.</strong> Soient <i>k</i> ∈ ℕ et <i>p</i> un nombre premier. Démontrer que :</p>
+<ol>
+  <li>si <i>p</i> | <i>k</i>, alors <i>p</i> ∧ <i>k</i> = <i>p</i> ;</li>
+  <li>sinon, <i>p</i> et <i>k</i> sont premiers entre eux.</li>
+</ol>
+
+<p id="ex14"><strong>Exercice 14.</strong> Soient <i>p</i> un nombre premier, et <i>a</i> et <i>b</i> deux entiers. Démontrer que</p>
+<p class="formule"><i>p</i> | <i>ab</i> &nbsp;⇔&nbsp; (<i>p</i> | <i>a</i> &nbsp;ou&nbsp; <i>p</i> | <i>b</i>)</p>
+
+<p id="ex15"><strong>Exercice 15.</strong> Démontrer qu'un nombre premier divise un produit d'entiers si et seulement s'il divise l'un des facteurs.</p>
+
+<p id="ex16"><strong>Exercice 16 (théorème fondamental de l'arithmétique : existence).</strong> Démontrer que tout entier naturel <i>n</i> ≥ 2 se décompose en un produit de nombres premiers.</p>
+
+<p id="ex17"><strong>Exercice 17.</strong> Démontrer qu'il existe une infinité de nombres premiers.</p>
+
+<p id="ex18"><strong>Exercice 18 (théorème fondamental de l'arithmétique : unicité).</strong> Démontrer que la décomposition d'un entier <i>a</i> ≥ 2 en produit de facteurs premiers est unique, à l'ordre des facteurs près.</p>
+<details>
+  <summary>Correction</summary>
+<p><strong>1. Poser les deux décompositions.</strong> Soit <i>a</i> ≥ 2 un entier. Considérons deux décompositions</p>
+<p class="formule"><math displaystyle="true"><mrow><mi>a</mi><mo>&#x0003D;</mo><msubsup><mi>p</mi><mn>1</mn><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mi>&#x02113;</mi><mrow><msub><mi>&#x003B1;</mi><mi>&#x02113;</mi></msub></mrow></msubsup><mo>&#x0003D;</mo><msubsup><mi>q</mi><mn>1</mn><mrow><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>q</mi><mi>m</mi><mrow><msub><mi>&#x003B2;</mi><mi>m</mi></msub></mrow></msubsup></mrow></math></p>
+<p>où les <i>p</i><sub><i>i</i></sub> sont des nombres premiers deux à deux distincts, rangés dans l'ordre croissant, et les <i>q</i><sub><i>j</i></sub> également. On suppose que tous les exposants <i>α</i><sub><i>i</i></sub> et <i>β</i><sub><i>j</i></sub> sont strictement positifs, ce qui revient à enlever de l'écriture les facteurs de la forme <i>p</i><sup>0</sup> = 1 ou <i>q</i><sup>0</sup> = 1.</p>
+<p><strong>2. Les nombres premiers sont les mêmes.</strong> Soit <i>i</i> entre 1 et ℓ. Comme <i>α</i><sub><i>i</i></sub> &gt; 0, <i>p</i><sub><i>i</i></sub> divise <i>a</i>, donc <i>p</i><sub><i>i</i></sub> divise le produit</p>
+<p class="formule"><math displaystyle="true"><mrow><msubsup><mi>q</mi><mn>1</mn><mrow><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>q</mi><mi>m</mi><mrow><msub><mi>&#x003B2;</mi><mi>m</mi></msub></mrow></msubsup></mrow></math></p>
+<p>D'après l'<a href="#ex15">exercice 15</a>, il existe <i>j</i> entre 1 et <i>m</i> tel que <i>p</i><sub><i>i</i></sub> | <i>q</i><sub><i>j</i></sub>. Or <i>q</i><sub><i>j</i></sub> est premier : ses seuls diviseurs positifs sont 1 et <i>q</i><sub><i>j</i></sub>. Comme <i>p</i><sub><i>i</i></sub> ≠ 1, on a <i>p</i><sub><i>i</i></sub> = <i>q</i><sub><i>j</i></sub>. Ainsi</p>
+<p class="formule">{<i>p</i><sub>1</sub>, …, <i>p</i><sub>ℓ</sub>} ⊂ {<i>q</i><sub>1</sub>, …, <i>q</i><sub><i>m</i></sub>}</p>
+<p>Le même raisonnement appliqué aux <i>q</i><sub><i>j</i></sub> donne l'inclusion inverse. Les deux ensembles sont donc égaux et, en particulier, <i>m</i> = ℓ. Comme les nombres sont rangés dans l'ordre croissant, <i>p</i><sub><i>i</i></sub> = <i>q</i><sub><i>i</i></sub> pour tout <i>i</i>, et on a maintenant</p>
+<p class="formule"><math displaystyle="true"><mrow><mi>a</mi><mo>&#x0003D;</mo><msubsup><mi>p</mi><mn>1</mn><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mi>&#x02113;</mi><mrow><msub><mi>&#x003B1;</mi><mi>&#x02113;</mi></msub></mrow></msubsup><mo>&#x0003D;</mo><msubsup><mi>p</mi><mn>1</mn><mrow><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mi>&#x02113;</mi><mrow><msub><mi>&#x003B2;</mi><mi>&#x02113;</mi></msub></mrow></msubsup></mrow></math></p>
+<p><strong>3. Les exposants sont les mêmes.</strong> Supposons par l'absurde que <i>α</i><sub><i>k</i></sub> ≠ <i>β</i><sub><i>k</i></sub> pour un certain <i>k</i>. On peut supposer, par exemple, que <i>α</i><sub><i>k</i></sub> &gt; <i>β</i><sub><i>k</i></sub>. En simplifiant par <i>p</i><sub><i>k</i></sub> à la puissance <i>β</i><sub><i>k</i></sub>, on obtient</p>
+<p class="formule"><math displaystyle="true"><mrow><msubsup><mi>p</mi><mn>1</mn><mrow><msub><mi>&#x003B1;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mi>k</mi><mrow><msub><mi>&#x003B1;</mi><mi>k</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003B2;</mi><mi>k</mi></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mi>&#x02113;</mi><mrow><msub><mi>&#x003B1;</mi><mi>&#x02113;</mi></msub></mrow></msubsup></mrow></math> <math displaystyle="true"><mrow><mo>&#x0003D;</mo><msubsup><mi>p</mi><mn>1</mn><mrow><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow><mrow><msub><mi>&#x003B2;</mi><mrow><mi>k</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub></mrow></msubsup><mspace width="0.167em" /><msubsup><mi>p</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><msub><mi>&#x003B2;</mi><mrow><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></msubsup><mo>&#x022EF;</mo><msubsup><mi>p</mi><mi>&#x02113;</mi><mrow><msub><mi>&#x003B2;</mi><mi>&#x02113;</mi></msub></mrow></msubsup></mrow></math></p>
+<p>Comme <i>α</i><sub><i>k</i></sub> − <i>β</i><sub><i>k</i></sub> &gt; 0, <i>p</i><sub><i>k</i></sub> divise le membre de gauche, donc aussi celui de droite. Le même raisonnement qu'à l'étape 2 montre alors que</p>
+<p class="formule"><i>p</i><sub><i>k</i></sub> ∈ {<i>p</i><sub>1</sub>, …, <i>p</i><sub><i>k</i>−1</sub>, <i>p</i><sub><i>k</i>+1</sub>, …, <i>p</i><sub>ℓ</sub>}</p>
+<p>ce qui est impossible, puisque les <i>p</i><sub><i>i</i></sub> sont deux à deux distincts. Donc <i>α</i><sub><i>i</i></sub> = <i>β</i><sub><i>i</i></sub> pour tout <i>i</i>, et la décomposition est unique. ∎</p>
+</details>
+
+<!-- Pour ajouter un domaine : copiez un titre <h2> et ses exercices ici. -->
+
+<footer>Dernière mise à jour : 30 décembre 2026</footer>
+
+</body>
+</html>
