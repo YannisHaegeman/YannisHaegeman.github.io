@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'effet Lindy - Yannis Haegeman</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Texte collé à gauche, comme sur la page Ma philosophie */
+  body { margin-left: 0; margin-right: auto; padding-left: 12px; padding-right: 12px; }
+  math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", math; }
+  .formule { font-size: 1.15em; margin: 0.8em 0 0.8em 1.5em; line-height: 1.8; }
+  .formule math { margin-right: 0.15em; padding: 0.25em 0; }
+  .encadre { display: inline-block; border: 1.5px solid #111; padding: 0.2em 0.5em; }
+  @media (max-width: 500px) { .formule { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<p><a href="philosophie.html">← Ma philosophie</a></p>
+
+<h1>L'effet Lindy</h1>
+
+<p>Plus une chose a duré, plus on peut s'attendre à ce qu'elle dure encore. Un livre lu depuis deux mille ans sera sans doute encore lu dans plusieurs siècles. Le succès du mois dernier, probablement pas.</p>
+
+<p>Cela ne vaut que pour ce qui ne vieillit pas&nbsp;: les idées, les livres, les théorèmes. Un homme ou une voiture s'usent, et chaque année passée leur en laisse moins à vivre.</p>
+
+<h2>Son origine</h2>
+
+<p>Lindy's était un restaurant de New York où les comiques se retrouvaient le soir pour commenter les spectacles. En 1964, le journaliste Albert Goldman en tire une «&nbsp;loi de Lindy&nbsp;»&nbsp;: un comique dispose d'une quantité limitée de matière, donc plus il passe à la télévision, plus sa carrière sera courte.</p>
+
+<p>En 1982, dans <i>The Fractal Geometry of Nature</i>, le mathématicien Benoît Mandelbrot reprend le nom et renverse l'idée. Ce qui a été produit n'épuise pas l'avenir, il l'annonce&nbsp;:</p>
+
+<blockquote style="max-width: 32em; margin: 1.5em 0; text-align: left;">
+  <i>«&nbsp;Aussi longue que soit l'œuvre passée d'une personne, elle se poursuivra en moyenne d'une quantité égale.&nbsp;»</i><br>
+  Benoît Mandelbrot, <i>The Fractal Geometry of Nature</i>, p.&nbsp;342
+</blockquote>
+
+<p>Nassim Nicholas Taleb, dans <i>Antifragile</i>, l'étend enfin à tout ce qui n'a pas de durée de vie maximale, comme les livres, les idées et les techniques.</p>
+
+<h2>Un peu de mathématiques</h2>
+
+<p>Notons <math><mrow><mi>T</mi></mrow></math> la durée de vie totale d'une chose. On suppose qu'elle suit une loi de Pareto&nbsp;: pour <math><mrow><mi>t</mi><mo>&#x02265;</mo><msub><mi>t</mi><mn>0</mn></msub></mrow></math>,</p>
+
+<p class="formule"><math displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>=</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow><mrow><mi>t</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>&#x003B1;</mi></mrow></msup></mrow></math> <math displaystyle="true"><mrow><mtext>avec&#x000A0;</mtext><mi>&#x003B1;</mi><mo>&#x0003E;</mo><mn>1</mn></mrow></math></p>
+
+<p>La chose a déjà duré jusqu'à l'instant <math><mrow><mi>t</mi></mrow></math>. Combien de temps lui reste-t-il en moyenne&nbsp;?</p>
+
+<p><strong>1. La probabilité de durer encore.</strong> Pour <math><mrow><mi>s</mi><mo>&#x02265;</mo><mi>t</mi></mrow></math>,</p>
+
+<p class="formule"><math displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>s</mi><mo>&#x02223;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></mfrac></mrow></math> <math displaystyle="true"><mrow><mo>=</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>&#x003B1;</mi></mrow></msup></mrow></math></p>
+
+<p>Le point de départ <math><mrow><msub><mi>t</mi><mn>0</mn></msub></mrow></math> a disparu&nbsp;: seul compte l'âge actuel <math><mrow><mi>t</mi></mrow></math>.</p>
+
+<p><strong>2. La durée restante moyenne.</strong> L'espérance d'une durée positive est l'intégrale de la probabilité de la dépasser, donc</p>
+
+<p class="formule"><math displaystyle="true"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo>&#x02223;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>=</mo><msubsup><mo>&#x0222B;</mo><mi>t</mi><mrow><mspace width="0.278em" /><mo>&#x0002B;</mo><mo>&#x0221E;</mo></mrow></msubsup><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mi>&#x003B1;</mi></mrow></msup><mi>d</mi><mi>s</mi></mrow></math> <math displaystyle="true"><mrow><mo>=</mo><msup><mi>t</mi><mrow><mi>&#x003B1;</mi></mrow></msup><msubsup><mrow><mo stretchy="true" fence="true" form="prefix">[</mo><mfrac><mrow><msup><mi>s</mi><mrow><mn>1</mn><mo>−</mo><mi>&#x003B1;</mi></mrow></msup></mrow><mrow><mn>1</mn><mo>−</mo><mi>&#x003B1;</mi></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">]</mo></mrow><mi>t</mi><mrow><mo>&#x0002B;</mo><mo>&#x0221E;</mo></mrow></msubsup></mrow></math> <math displaystyle="true"><mrow><mo>=</mo><msup><mi>t</mi><mrow><mi>&#x003B1;</mi></mrow></msup><mo>&#x000D7;</mo><mfrac><mrow><msup><mi>t</mi><mrow><mn>1</mn><mo>−</mo><mi>&#x003B1;</mi></mrow></msup></mrow><mrow><mi>&#x003B1;</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></p>
+
+<p>L'intégrale converge car <math><mrow><mi>&#x003B1;</mi><mo>&#x0003E;</mo><mn>1</mn></mrow></math>. On obtient</p>
+
+<p class="formule"><span class="encadre"><math displaystyle="true"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo>&#x02223;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>=</mo><mfrac><mrow><mi>t</mi></mrow><mrow><mi>&#x003B1;</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></span></p>
+
+<p>La durée restante moyenne est proportionnelle à l'âge&nbsp;: c'est l'effet Lindy.</p>
+
+<p><strong>3. Le cas de Mandelbrot.</strong> Pour <math><mrow><mi>&#x003B1;</mi><mo>=</mo><mn>2</mn></mrow></math>, elle vaut exactement <math><mrow><mi>t</mi></mrow></math>. Un livre édité depuis 40 ans le sera en moyenne encore 40 ans. S'il atteint 80 ans, il faudra alors en attendre 80 de plus.</p>
+
+<p><strong>Attention,</strong> une moyenne n'est pas une promesse. Toujours pour <math><mrow><mi>&#x003B1;</mi><mo>=</mo><mn>2</mn></mrow></math>, la probabilité que ce livre tienne vraiment 40 ans de plus est</p>
+
+<p class="formule"><math displaystyle="true"><mrow><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>&#x0003E;</mo><mn>80</mn><mo>&#x02223;</mo><mi>T</mi><mo>&#x0003E;</mo><mn>40</mn><mo stretchy="false">&#x00029;</mo><mo>=</mo><msup><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mn>40</mn></mrow><mrow><mn>80</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> <math displaystyle="true"><mrow><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></p>
+
+<p>La moyenne est tirée vers le haut par les rares livres qui durent des siècles.</p>
+
+<h2>Pour comparer</h2>
+
+<p>Si la durée de vie suit une loi exponentielle de paramètre <math><mrow><mi>&#x003BB;</mi></mrow></math>, comme celle d'un atome radioactif, le passé ne compte pas&nbsp;:</p>
+
+<p class="formule"><math displaystyle="true"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><mi>T</mi><mo>−</mo><mi>t</mi><mo>&#x02223;</mo><mi>T</mi><mo>&#x0003E;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>&#x003BB;</mi></mrow></mfrac></mrow></math></p>
+
+<p>L'atome n'a pas de mémoire, l'homme s'use, et les grandes idées gagnent à vieillir.</p>
+
+<footer>Dernière mise à jour : 2 janvier 2027</footer>
+
+</body>
+</html>
